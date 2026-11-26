@@ -1,17 +1,32 @@
-# TODO antes de publicar
+# Pendiente
 
-- Sustituir `[NOMBRE COMERCIAL]`, `https://MIDOMINIO.com` y `[TELÉFONO]`.
-- Añadir `/public/profile-pic.JPG` y el CV indicado.
-- Completar datos fiscales: `[NOMBRE FISCAL]`, `[NIF]`, `[DIRECCIÓN]`.
-- Definir plazos habituales, condiciones de pago y rangos orientativos.
-- Configurar envío del formulario (Resend/Formspree) y variables de entorno.
-- Crear las páginas completas de servicios, ciudades, contacto, presupuesto, blog y legales.
-- Revisar cada página local con contenido único y datos locales verificables.
-- Generar OG image, favicon definitivo y verificación de Search Console.
-- Configurar sitemap/robots y enviar sitemap en Search Console.
+## Resend (envío de avisos del formulario) — sin configurar
+
+Mientras se use el remitente de pruebas `onboarding@resend.dev`, Resend solo entrega al correo con el que se creó la cuenta. El destino es `davidvillarduran@icloud.com`.
+
+- Crear la cuenta de Resend con `davidvillarduran@icloud.com` (o verificar un dominio propio para poder enviar a cualquier correo).
+- Generar una API key nueva (la de `.env.local` se compartió por chat: no usarla en producción).
+- Añadir en Vercel → Settings → Environment Variables:
+  - `RESEND_API_KEY`
+  - `LEAD_TO_EMAIL=davidvillarduran@icloud.com`
+  - `LEAD_FROM_EMAIL=onboarding@resend.dev` (o el remitente del dominio verificado)
+  - `NEXT_PUBLIC_SITE_URL=https://durandev.vercel.app`
+- Probar el formulario en producción y mirar la carpeta de spam.
+
+## Publicación
+
+- Comprobar en Vercel → Deployments por qué `durandev.vercel.app` daba 404 (despliegue fallido, framework o dominio).
+- Search Console: verificar el sitio y enviar `sitemap.xml`; probar también Bing Webmaster Tools.
+- Comprobar que el Instagram `durandev_` existe y que el apellido de los textos legales es el correcto.
+- Dominio propio (por ejemplo `durandev.es`) y apuntarlo a Vercel.
+
+## Contenido
+
+- Url de La Huella de Puri para enlazar el proyecto.
+- Definir plazos habituales, condiciones de pago y rangos orientativos, y reflejarlos en el chatbot (`lib/chat-knowledge.ts`).
 - Crear y optimizar Google Business Profile.
-- Conseguir reseñas reales y enlaces de negocios/directorios locales.
-- Activar GA4/GTM solo después del consentimiento de cookies.
+- Conseguir reseñas reales y enlaces de directorios locales.
+- Páginas de servicios por ciudad y blog, si se quiere más SEO local.
 
 ## Arranque local
 
