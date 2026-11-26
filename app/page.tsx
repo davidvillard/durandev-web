@@ -7,7 +7,7 @@ const jsonLd = {
   name: 'durandev · Desarrollador web freelance',
   url: SITE_URL,
   image: `${SITE_URL}/web-app-manifest-512x512.png`,
-  email: 'davidvillard6@gmail.com',
+  email: 'davidvillarduran@icloud.com',
   description: 'Páginas web, tiendas online, SEO y mantenimiento web para negocios de Vigo y Galicia.',
   areaServed: [{ '@type': 'City', name: 'Vigo' }, { '@type': 'AdministrativeArea', name: 'Galicia' }],
   address: { '@type': 'PostalAddress', addressLocality: 'Vigo', addressRegion: 'Galicia', addressCountry: 'ES' },

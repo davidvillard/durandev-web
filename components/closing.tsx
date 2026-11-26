@@ -17,11 +17,11 @@ export function SiteFooter() {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/davidvillard/', icon: 'linkedin' },
         { label: 'Instagram', href: 'https://www.instagram.com/durandev_/', icon: 'instagram' },
         { label: 'GitHub', href: 'https://github.com/davidvillard', icon: 'github' },
-        { label: 'Email', href: 'mailto:davidvillard6@gmail.com', icon: mailIcon },
+        { label: 'Email', href: 'mailto:davidvillarduran@icloud.com', icon: mailIcon },
       ]}
       credits={[
         { lead: 'Desarrollador web freelance en ', label: 'Vigo y Galicia' },
-        { label: 'davidvillard6@gmail.com', href: 'mailto:davidvillard6@gmail.com' },
+        { label: 'davidvillarduran@icloud.com', href: 'mailto:davidvillarduran@icloud.com' },
       ]}
       columns={[
         {

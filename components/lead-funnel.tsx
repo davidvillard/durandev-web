@@ -135,7 +135,7 @@ export function LeadFunnel() {
                     {status === 'sending' ? 'Enviando…' : <>Quiero mi propuesta <ArrowRight size={22} aria-hidden="true" /></>}
                   </button>
                   <p className="lf-note">Te respondo en menos de 24 horas.</p>
-                  <p className="lf-error" role="alert">{status === 'error' ? 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a davidvillard6@gmail.com.' : ''}</p>
+                  <p className="lf-error" role="alert">{status === 'error' ? 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a davidvillarduran@icloud.com.' : ''}</p>
                 </form>
               )}
             </motion.div>

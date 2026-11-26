@@ -8,6 +8,12 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`.
 
+## 1.2.1
+
+Correo de contacto único.
+
+- Todos los avisos y enlaces de contacto usan davidvillarduran@icloud.com (formulario, pie, datos estructurados y textos legales)
+
 ## 1.2.0
 
 Chatbot con memoria e intención.
