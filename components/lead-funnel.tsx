@@ -6,6 +6,7 @@ import { AnimatePresence, MotionConfig, motion, useInView } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { trackEvent } from '@/lib/track'
 import { LEAD_EVENT } from '@/lib/funnel'
+import { orballoSay } from '@/lib/orballo'
 
 const questions = [
   { key: 'necesidad', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
@@ -73,10 +74,27 @@ export function LeadFunnel() {
       if (!res.ok) throw new Error(String(res.status))
       trackEvent('cta_submit', { ok: true })
       setStatus('sent')
+      orballoSay('¡Recibido! David te escribe en menos de 24 horas.')
     } catch {
       trackEvent('cta_submit', { ok: false })
       setStatus('error')
+      orballoSay('Vaya, no se ha enviado. Prueba otra vez o escribe a David por correo.', { mood: 'warn' })
     }
+  }
+
+  // Orballo points at the first field the browser rejects and says what is wrong.
+  const invalid = (event: FormEvent<HTMLFormElement>) => {
+    const field = event.target as HTMLInputElement
+    if (field !== field.form?.querySelector(':invalid')) return
+    const text =
+      field.type === 'checkbox'
+        ? 'Marca la casilla de privacidad para poder enviarlo.'
+        : field.name === 'name'
+          ? 'Te falta tu nombre: así David sabe a quién escribe.'
+          : field.value
+            ? 'Ese correo no parece válido. ¿Lo revisas?'
+            : 'Falta tu correo para enviarte la propuesta.'
+    orballoSay(text, { mood: 'warn', target: field })
   }
 
   const done = status === 'sent'
@@ -115,7 +133,7 @@ export function LeadFunnel() {
                   </div>
                 </>
               ) : (
-                <form className="lf-form" onSubmit={submit}>
+                <form className="lf-form" onSubmit={submit} onInvalidCapture={invalid}>
                   <h2 ref={headingRef} tabIndex={-1} className="lf-q">¿Dónde te envío la propuesta?</h2>
                   {summary.length > 0 && (
                     <ul className="lf-chips" aria-label="Tus respuestas">

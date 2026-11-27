@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowUp, ArrowUpRight, X } from 'lucide-react'
 import { reply, TOPICS, type Memory } from '@/lib/chat-knowledge'
+import { Orballo } from '@/components/orballo'
 import { trackEvent } from '@/lib/track'
 
 const NAME = 'Orballo'
@@ -91,7 +92,7 @@ export function Chatbot() {
             transition={{ duration: reduce ? 0 : 0.35, ease }}
           >
             <header className="orb-head">
-              <span className="orb-avatar" aria-hidden="true"><i /><i /></span>
+              <img className="orb-avatar" src="/orballo.svg" alt="" width={36} height={34} />
               <div>
                 <strong>{NAME}</strong>
                 <span><b className="orb-dot" aria-hidden="true" />En línea</span>
@@ -155,19 +156,7 @@ export function Chatbot() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        className={open ? 'orb-launch is-open' : 'orb-launch'}
-        onClick={toggle}
-        aria-expanded={open}
-        aria-controls="orb-panel"
-        aria-label={open ? `Cerrar chat con ${NAME}` : `Abrir chat con ${NAME}`}
-        whileHover={reduce ? undefined : { scale: 1.06 }}
-        whileTap={reduce ? undefined : { scale: 0.95 }}
-        transition={{ duration: 0.25, ease }}
-      >
-        <span className="orb-face" aria-hidden="true"><i /><i /></span>
-      </motion.button>
+      <Orballo name={NAME} open={open} talking={typing} onToggle={toggle} />
     </div>
   )
 }

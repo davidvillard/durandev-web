@@ -9,6 +9,7 @@ import { TechText } from '@/components/tech-text'
 import { SiteFooter } from '@/components/closing'
 import { LeadFunnel } from '@/components/lead-funnel'
 import { Chatbot } from '@/components/chatbot'
+import { MotionSystem } from '@/components/motion-system'
 import { FaqSection } from '@/components/faq-section'
 import { SectionTracker } from '@/components/section-tracker'
 import { startFunnel } from '@/lib/funnel'
@@ -57,5 +58,5 @@ export function HomePage() {
     <ProcessStairs />
     <section className="section about-section" id="sobre-mi"><div className="container"><Reveal><h2 className="about-statement">Desarrollo webs <span className="about-pill about-pill-lime" aria-hidden="true"><Code2 /></span> y tiendas online <span className="about-pill about-pill-cream" aria-hidden="true"><ShoppingCart /></span> para negocios de Vigo. <span className="about-pill about-pill-outline" aria-hidden="true"><MapPin /></span> Resuelvo lo técnico para que tú te ocupes de vender.</h2></Reveal><div className="about-facts"><div><h3>Aparece en Google</h3><p>Cuido el SEO y la velocidad desde el primer día.</p></div><div><h3>Habla conmigo directamente</h3><p>Sin intermediarios, de la idea a la publicación.</p></div><div><h3>Usa lo que te encaje</h3><p>Next.js, WordPress o WooCommerce: elijo lo que mejor te sirva.</p></div></div><a href="#contacto" className="about-link" data-track="puente:sobre-mi">Cuéntame tu proyecto</a></div></section>
     <FaqSection faqs={faqs} />
-    <LeadFunnel /><SectionTracker /></main><SiteFooter /><Chatbot /></>
+    <LeadFunnel /><SectionTracker /></main><SiteFooter /><Chatbot /><MotionSystem /></>
 }

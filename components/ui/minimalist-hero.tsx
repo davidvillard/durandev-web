@@ -1,8 +1,15 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { MotionConfig, motion } from 'motion/react'
+import { useRef, type ReactNode } from 'react'
+import dynamic from 'next/dynamic'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
 import { TechText } from '@/components/tech-text'
+
+gsap.registerPlugin(useGSAP)
+
+// three.js loads after the page is interactive and never on the server.
+const HeroRain = dynamic(() => import('@/components/hero-rain'), { ssr: false })
 
 // Simple Icons (CC0) paths, viewBox 0 0 24 24
 const ICONS = {
@@ -21,39 +28,51 @@ interface MinimalistHeroProps {
   children: ReactNode
 }
 
-const ease = [0.22, 1, 0.36, 1] as const
-
 export function MinimalistHero({ eyebrow, title, words, imageSrc, imageAlt, socialLinks, children }: MinimalistHeroProps) {
+  const root = useRef<HTMLElement>(null)
   // One shared string so a single TechText animation spans both words; NBSPs leave room for the face.
-  const backdrop = words.join(' '.repeat(6))
+  const backdrop = words.join(' '.repeat(6))
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.timeline({ defaults: { ease: 'expo.out' } })
+          .from('.mh-rain', { autoAlpha: 0, duration: 2 }, 0)
+          .from('.mh-words', { yPercent: 40, autoAlpha: 0, duration: 1.3 }, 0.1)
+          .from('.mh-portrait', { y: 60, autoAlpha: 0, duration: 1.4 }, 0.3)
+          .from('.mh-copy', { y: 24, autoAlpha: 0, duration: 1 }, 0.65)
+      })
+    },
+    { scope: root },
+  )
+
   return (
-    <MotionConfig reducedMotion="user">
-      <section className="mh">
-        <div className="mh-stage">
-          <motion.div className="mh-words" aria-hidden="true" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.1 }}>
-            <TechText text={backdrop} />
-          </motion.div>
-          <motion.img className="mh-portrait" src={imageSrc} alt={imageAlt} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.3 }} />
+    <section className="mh" ref={root}>
+      <div className="mh-stage">
+        <HeroRain />
+        <div className="mh-words" aria-hidden="true">
+          <TechText text={backdrop} />
+        </div>
+        <img className="mh-portrait" src={imageSrc} alt={imageAlt} />
 
-          <motion.div className="container mh-copy" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }}>
-            <div className="mh-copy-inner">
-              <div className="mh-copy-left">
-                <div className="eyebrow">{eyebrow}</div>
-                <h1>{title}</h1>
-              </div>
-              <div className="mh-copy-right">{children}</div>
+        <div className="container mh-copy">
+          <div className="mh-copy-inner">
+            <div className="mh-copy-left">
+              <div className="eyebrow">{eyebrow}</div>
+              <h1>{title}</h1>
             </div>
-          </motion.div>
+            <div className="mh-copy-right">{children}</div>
+          </div>
         </div>
+      </div>
 
-        <div className="container mh-footer">
-          {socialLinks.map(({ label, href, icon }) => (
-            <a key={label} href={href} aria-label={label} className="mh-social" {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={ICONS[icon]} /></svg>
-            </a>
-          ))}
-        </div>
-      </section>
-    </MotionConfig>
+      <div className="container mh-footer">
+        {socialLinks.map(({ label, href, icon }) => (
+          <a key={label} href={href} aria-label={label} className="mh-social" {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={ICONS[icon]} /></svg>
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }
