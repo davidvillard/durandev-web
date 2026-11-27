@@ -37,7 +37,6 @@ export function MinimalistHero({ eyebrow, title, words, imageSrc, imageAlt, soci
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         gsap.timeline({ defaults: { ease: 'expo.out' } })
-          .from('.mh-rain', { autoAlpha: 0, duration: 2 }, 0)
           .from('.mh-words', { yPercent: 40, autoAlpha: 0, duration: 1.3 }, 0.1)
           .from('.mh-portrait', { y: 60, autoAlpha: 0, duration: 1.4 }, 0.3)
           .from('.mh-copy', { y: 24, autoAlpha: 0, duration: 1 }, 0.65)

@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-alpha.3
+
+Proceso, "Sobre mí", pie y un Orballo con más vida (rama `redesign-v2`, sin publicar).
+
+- Proceso: en pantallas grandes la sección se fija y los escalones suben desde el suelo con el scroll; el marcador salta al escalón que toca. En móvil se construyen al pasar por ellos
+- "Sobre mí": la frase grande se ilumina palabra a palabra al leerla y los iconos aparecen con un giro
+- Pie: al llegar, Orballo se despide señalando la palabra grande, saluda y las letras de "durandev." saltan una tras otra
+- Orballo se duerme a los 25 segundos sin actividad (ojos cerrados, "zzz" y flota más despacio) y se despierta de un salto al mover el ratón, hacer scroll o tocar la pantalla
+- El botón "Pide presupuesto" de la cabecera ya no se parte en dos líneas en móvil
+
 ## 2.0.0-alpha.2
 
 Secciones con más personalidad (rama `redesign-v2`, sin publicar).

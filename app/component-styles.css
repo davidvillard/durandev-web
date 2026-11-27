@@ -358,6 +358,12 @@ h3,
 }
 .mh-rain canvas {
   display: block;
+  animation: mh-rain-in 2s ease-out both;
+}
+@keyframes mh-rain-in {
+  from {
+    opacity: 0;
+  }
 }
 .mh-words {
   --mh-gap: 0;
@@ -2213,6 +2219,7 @@ h3,
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 .orballo-bubble {
   position: absolute;
@@ -2428,4 +2435,33 @@ h3,
 }
 .services-list.is-scrolly .service-row.is-active .service-main {
   transform: translateX(0.75rem);
+}
+
+/* ---- Process: the stairs rise from the floor while scrolling ---- */
+.st-grid {
+  clip-path: inset(-8rem -3rem 0 -3rem);
+}
+.process-section.is-pinned {
+  padding-top: 96px;
+  padding-bottom: 32px;
+}
+.process-section.is-pinned .st-grid {
+  margin-top: 3.5rem;
+}
+.process-section.is-pinned .bridge {
+  margin-top: 2rem;
+}
+
+/* ---- Header CTA stays on one line on phones ---- */
+.nav-actions .button-small {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .nav-actions .button-small {
+    padding-inline: 0.85rem;
+    font-size: 0.82rem;
+  }
+  .nav-actions .button-small svg {
+    display: none;
+  }
 }

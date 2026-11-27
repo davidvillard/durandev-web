@@ -34,14 +34,54 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
 
       gsap.from('.orballo-figure', { y: 60, duration: 0.9, ease: 'back.out(1.6)', delay: 0.8 })
       gsap.from('.orballo-figure', { autoAlpha: 0, duration: 0.4, delay: 0.8 })
-      gsap.to('.orballo-figure', { y: -5, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.7 })
+      const float = gsap.to('.orballo-figure', { y: -5, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.7 })
       gsap.set('#orb-drops path', { autoAlpha: 0 })
       gsap.to('#orb-drops path', { keyframes: { y: [-8, 0, 7], autoAlpha: [0, 1, 0] }, duration: 1.3, ease: 'none', stagger: { each: 0.45, repeat: -1 } })
 
+      let asleep = false
+      let wokenOnce = false
+      let nextBlink: gsap.core.Tween | undefined
       const blink = () => {
-        gsap.to('#orb-eyes', { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1, onComplete: () => void gsap.delayedCall(gsap.utils.random(2.2, 5), blink) })
+        gsap.to('#orb-eyes', { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 })
+        nextBlink = gsap.delayedCall(gsap.utils.random(2.2, 5), blink)
       }
-      gsap.delayedCall(2.5, blink)
+      nextBlink = gsap.delayedCall(2.5, blink)
+
+      // After a while without activity he falls asleep; any movement wakes him up.
+      const zzz = gsap.timeline({ paused: true, repeat: -1 }).fromTo(
+        '#orb-zzz text',
+        { autoAlpha: 0, x: 0, y: 0 },
+        { keyframes: { autoAlpha: [0, 1, 0], x: [0, 5, 10], y: [0, -12, -24] }, duration: 2.4, ease: 'none', stagger: 0.8 },
+      )
+      const sleep = () => {
+        if (openRef.current) return void idle.restart(true)
+        asleep = true
+        nextBlink?.kill()
+        gsap.to('#orb-eyes', { scaleY: 0.12, transformOrigin: '50% 50%', duration: 0.7, ease: 'power2.inOut' })
+        gsap.to(float, { timeScale: 0.4, duration: 1 })
+        gsap.set('#orb-zzz', { autoAlpha: 1 })
+        zzz.restart()
+      }
+      const idle = gsap.delayedCall(25, sleep)
+      const wake = () => {
+        idle.restart(true)
+        if (!asleep) return
+        asleep = false
+        zzz.pause(0)
+        gsap.set('#orb-zzz', { autoAlpha: 0 })
+        gsap.to(float, { timeScale: 1, duration: 0.3 })
+        gsap.timeline()
+          .to('#orb-eyes', { scaleY: 1.3, transformOrigin: '50% 50%', duration: 0.12 })
+          .to('#orb-eyes', { scaleY: 1, duration: 0.35, ease: 'back.out(3)' })
+        gsap.fromTo(svg.current, { y: 0 }, { y: -12, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 })
+        nextBlink = gsap.delayedCall(2, blink)
+        if (!wokenOnce) {
+          wokenOnce = true
+          say.current({ text: '¡Uy! Me había quedado frito. ¿Seguimos?' })
+        }
+      }
+      const activity = ['pointermove', 'scroll', 'keydown', 'touchstart'] as const
+      activity.forEach((type) => window.addEventListener(type, wake, { passive: true }))
 
       // Eyes follow the cursor within a small radius.
       const eyeX = gsap.quickTo('#orb-eyes', 'x', { duration: 0.4, ease: 'power3.out' })
@@ -56,7 +96,10 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
         eyeY((dy / len) * 2)
       }
       window.addEventListener('pointermove', onMove)
-      return () => window.removeEventListener('pointermove', onMove)
+      return () => {
+        window.removeEventListener('pointermove', onMove)
+        activity.forEach((type) => window.removeEventListener(type, wake))
+      }
     },
     { scope: root },
   )
@@ -148,9 +191,31 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     }
+
+    // At the footer he says goodbye and the big wordmark hops letter by letter.
+    const footer = document.querySelector('.bwf')
+    const hops: ReturnType<typeof setTimeout>[] = []
+    const goodbye = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        goodbye.disconnect()
+        const word = footer?.querySelector('.bwf-word') ?? footer
+        say.current({ text: '¡Gracias por pasarte! Si te animas, el formulario está justo arriba.', target: word })
+        waveRef.current()
+        if (reduce.current) return
+        footer?.querySelectorAll('.bwf-l').forEach((letter, i) => {
+          hops.push(setTimeout(() => letter.classList.add('is-hop'), 500 + i * 90))
+        })
+      },
+      { threshold: 0.4 },
+    )
+    if (footer) goodbye.observe(footer)
+
     return () => {
       clearTimeout(timer)
+      hops.forEach(clearTimeout)
       observer.disconnect()
+      goodbye.disconnect()
     }
   }, [])
 
@@ -225,6 +290,11 @@ export function OrballoArt({ ref, className }: { ref?: React.Ref<SVGSVGElement>;
       </g>
       <path id="orb-smile" d="M55 71q5 5 10 0" fill="none" stroke="#1c1c1e" strokeWidth="2.4" strokeLinecap="round" />
       <ellipse id="orb-mouth" cx="60" cy="73" rx="3.6" ry="3.2" fill="#1c1c1e" opacity="0" />
+      <g id="orb-zzz" fill="#a1a1a6" fontWeight="700" fontFamily="var(--font-poppins), sans-serif" opacity="0">
+        <text x="98" y="30" fontSize="11">z</text>
+        <text x="98" y="30" fontSize="14">z</text>
+        <text x="98" y="30" fontSize="17">Z</text>
+      </g>
     </svg>
   )
 }

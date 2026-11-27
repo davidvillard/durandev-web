@@ -24,7 +24,7 @@ export function MotionSystem() {
       gsap.ticker.lagSmoothing(0)
 
       // Section titles rise line by line from behind a mask.
-      for (const el of gsap.utils.toArray<HTMLElement>('main section h2:not(.lf-q)')) {
+      for (const el of gsap.utils.toArray<HTMLElement>('main section h2:not(.lf-q):not(.about-statement)')) {
         SplitText.create(el, {
           type: 'lines',
           mask: 'lines',
@@ -37,6 +37,27 @@ export function MotionSystem() {
               stagger: 0.1,
               scrollTrigger: { trigger: el, start: 'top 85%', once: true },
             }),
+        })
+      }
+
+      // "Sobre mí": the statement lights up word by word and the icons pop in as you read it.
+      const statement = document.querySelector<HTMLElement>('.about-statement')
+      if (statement) {
+        SplitText.create(statement, {
+          type: 'words',
+          wordsClass: 'about-word',
+          autoSplit: true,
+          onSplit: (self) => {
+            const tl = gsap.timeline({ scrollTrigger: { trigger: statement, start: 'top 80%', end: 'bottom 40%', scrub: 1 } })
+            statement.querySelectorAll<HTMLElement>('.about-word, .about-pill').forEach((item, i) => {
+              if (item.classList.contains('about-pill')) {
+                tl.from(item, { scale: 0, rotation: -30, duration: 0.3, ease: 'back.out(2)' }, i * 0.08)
+              } else {
+                tl.fromTo(item, { opacity: 0.14 }, { opacity: 1, duration: 0.3, ease: 'none' }, i * 0.08)
+              }
+            })
+            return tl
+          },
         })
       }
 

@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'motion/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const STEP_MS = 2200
 
@@ -13,11 +18,54 @@ const steps = [
 ]
 
 export function ProcessStairs() {
+  const section = useRef<HTMLElement>(null)
   const ref = useRef<HTMLOListElement>(null)
   const inView = useInView(ref, { margin: '-15% 0px' })
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [autoplay, setAutoplay] = useState(false)
+  // With motion allowed, scrolling builds the stairs and picks the step; otherwise it plays by itself.
+  const [scrollDriven, setScrollDriven] = useState(false)
+
+  useGSAP(
+    () => {
+      const build = (scrollTrigger: ScrollTrigger.Vars) => {
+        setScrollDriven(true)
+        // The steps' CSS transform transition would fight GSAP for the same property.
+        gsap.set('.st-step', { transition: 'none', y: 0 })
+        let current = -1
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            ...scrollTrigger,
+            onUpdate: (self) => {
+              const step = Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 1.05))
+              if (step !== current) setActive((current = step))
+            },
+          },
+        })
+        tl.from('.st-step', { yPercent: 100, ease: 'power3.out', stagger: 0.25, duration: 0.6 })
+          .from('.st-step > :not(.st-walker):not(.st-flag)', { y: 24, autoAlpha: 0, ease: 'power2.out', stagger: 0.08, duration: 0.4 }, 0.2)
+        return () => setScrollDriven(false)
+      }
+      const mm = gsap.matchMedia()
+      // Tall enough screens pin the section while the stairs rise...
+      mm.add('(min-width: 769px) and (min-height: 860px) and (prefers-reduced-motion: no-preference)', () => {
+        section.current!.classList.add('is-pinned')
+        const undo = build({ trigger: section.current, start: 'top top', end: '+=140%', pin: true, scrub: 1 })
+        return () => {
+          undo()
+          section.current?.classList.remove('is-pinned')
+        }
+      })
+      // ...the rest build them while scrolling past.
+      mm.add('(max-width: 768px), (max-height: 859px)', () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        return build({ trigger: ref.current, start: 'top 85%', end: 'bottom 45%', scrub: 1 })
+      })
+      return () => mm.revert()
+    },
+    { scope: section },
+  )
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -28,13 +76,13 @@ export function ProcessStairs() {
   }, [])
 
   useEffect(() => {
-    if (!autoplay || paused || !inView) return
+    if (!autoplay || scrollDriven || paused || !inView) return
     const id = setInterval(() => setActive((i) => (i + 1) % steps.length), STEP_MS)
     return () => clearInterval(id)
-  }, [autoplay, paused, inView])
+  }, [autoplay, scrollDriven, paused, inView])
 
   return (
-    <section className="section process-section" id="proceso">
+    <section className="section process-section" id="proceso" ref={section}>
       <div className="container">
         <div className="section-kicker">// cómo trabajo</div>
         <h2>
@@ -50,6 +98,7 @@ export function ProcessStairs() {
               className="st-step"
               data-active={i === active}
               onMouseEnter={() => {
+                if (scrollDriven) return
                 setPaused(true)
                 setActive(i)
               }}
@@ -83,7 +132,7 @@ export function ProcessStairs() {
 
         <div className="bridge">
           <p>¿Empezamos por el paso 1?</p>
-          <a className="button" href="#contacto" data-track="puente:proceso">Cuéntame tu proyecto</a>
+          <a className="button" href="#contacto" data-track="puente:proceso" data-magnetic>Cuéntame tu proyecto</a>
         </div>
 
       </div>
