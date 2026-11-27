@@ -137,7 +137,9 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
           if (!entry.isIntersecting || seen.has(id)) continue
           seen.add(id)
           observer.unobserve(entry.target)
-          say.current({ text: HINTS[id], target: entry.target.querySelector('h2') ?? entry.target })
+          const touch = id === 'trabajos' && window.matchMedia('(pointer: coarse)').matches
+          const text = touch ? 'Estos son algunos proyectos de David. Toca uno para verlo.' : HINTS[id]
+          say.current({ text, target: entry.target.querySelector('h2') ?? entry.target })
         }
       },
       { threshold: 0.35 },

@@ -8,6 +8,18 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-alpha.2
+
+Secciones con más personalidad (rama `redesign-v2`, sin publicar).
+
+- Cursor propio: un anillo que sigue al ratón con retraso, crece sobre enlaces y botones y se vuelve naranja con "Ver web" sobre los proyectos. Solo con ratón; el cursor normal sigue visible
+- Botones magnéticos: los de presupuesto y contacto se inclinan hacia el ratón
+- Proyectos en galería horizontal: en escritorio la sección se fija y los proyectos pasan de lado con el scroll, con barra de progreso naranja y una tarjeta final para pedir presupuesto. En móvil siguen en columna
+- Servicios: el que está en el centro de la pantalla se ilumina y los demás se atenúan
+- Herramientas en una cinta infinita que acelera al hacer scroll y cambia de sentido al subir; añade WooCommerce, GSAP y Three.js
+- Quita el enlace "Ver todos los trabajos", que llevaba a una página que no existe
+- Orballo dice "toca" en vez de "pasa el ratón" en pantallas táctiles
+
 ## 2.0.0-alpha.1
 
 Rediseño con animación y 3D (rama `redesign-v2`, sin publicar).

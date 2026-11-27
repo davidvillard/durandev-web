@@ -46,6 +46,13 @@ export function MotionSystem() {
         .to('.mh-portrait', { y: 90, scale: 0.94, ease: 'none' }, 0)
         .to('.mh-copy', { y: -40, autoAlpha: 0, ease: 'none' }, 0)
 
+      // Services light up one at a time as they cross the middle of the screen.
+      const list = document.querySelector('.services-list')
+      list?.classList.add('is-scrolly')
+      for (const row of gsap.utils.toArray<HTMLElement>('.service-row')) {
+        ScrollTrigger.create({ trigger: row, start: 'top 62%', end: 'bottom 38%', toggleClass: { targets: row, className: 'is-active' } })
+      }
+
       // Rows and cards slide in one after another.
       ScrollTrigger.batch('.service-row, .pj-card, .about-facts > div, .faq2-item', {
         start: 'top 88%',
@@ -56,6 +63,7 @@ export function MotionSystem() {
       return () => {
         gsap.ticker.remove(tick)
         lenis.destroy()
+        list?.classList.remove('is-scrolly')
       }
     })
     return () => mm.revert()

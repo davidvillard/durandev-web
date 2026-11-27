@@ -1,4 +1,12 @@
+'use client'
+
+import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 type Project = {
   slug: string
@@ -51,34 +59,65 @@ const projects: Project[] = [
   },
 ]
 
+/**
+ * Project cards. On large screens the section pins and the cards slide sideways as you scroll;
+ * elsewhere (and with reduced motion) they stay a normal grid.
+ */
 export function ProjectsGrid() {
+  const root = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+        const track = root.current!.querySelector<HTMLElement>('.pj-grid')!
+        const section = root.current!.closest('section')!
+        root.current!.classList.add('is-horizontal')
+        const distance = () => track.scrollWidth - track.clientWidth
+        const trigger = { trigger: section, start: 'top top', end: () => `+=${distance()}`, invalidateOnRefresh: true }
+        gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { ...trigger, pin: true, scrub: 1 } })
+        gsap.fromTo('.pj-progress i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { ...trigger, scrub: true } })
+        return () => root.current?.classList.remove('is-horizontal')
+      })
+      return () => mm.revert()
+    },
+    { scope: root },
+  )
+
   return (
-    <div className="pj-grid">
-      {projects.map((p) => {
-        const body = (
-          <>
-            <div className="pj-frame" aria-hidden="true">
-              <div className="pj-bar"><i /><i /><i /><span>{p.url}</span></div>
-              <div className="pj-view">
-                <div className="pj-shot" style={{ backgroundImage: `url(/proyectos/${p.slug}.webp)`, backgroundSize: `${p.zoom ?? 100}% auto` }} />
+    <div className="pj-wrap" ref={root}>
+      <div className="pj-grid">
+        {projects.map((p) => {
+          const body = (
+            <>
+              <div className="pj-frame" aria-hidden="true">
+                <div className="pj-bar"><i /><i /><i /><span>{p.url}</span></div>
+                <div className="pj-view">
+                  <div className="pj-shot" style={{ backgroundImage: `url(/proyectos/${p.slug}.webp)`, backgroundSize: `${p.zoom ?? 100}% auto` }} />
+                </div>
               </div>
-            </div>
-            <div className="pj-meta">
-              <div>
-                <h3>{p.name}</h3>
-                <p className="pj-blurb">{p.blurb}</p>
-                <ul className="pj-stack">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+              <div className="pj-meta">
+                <div>
+                  <h3>{p.name}</h3>
+                  <p className="pj-blurb">{p.blurb}</p>
+                  <ul className="pj-stack">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+                </div>
+                {p.href && <span className="pj-go" aria-hidden="true"><ArrowUpRight size={20} /></span>}
               </div>
-              {p.href && <span className="pj-go" aria-hidden="true"><ArrowUpRight size={20} /></span>}
-            </div>
-          </>
-        )
-        return p.href ? (
-          <a key={p.slug} className="pj-card" href={p.href} target="_blank" rel="noreferrer" aria-label={`${p.name}: ${p.label}`} data-track={`proyecto:${p.slug}`}>{body}</a>
-        ) : (
-          <div key={p.slug} className="pj-card">{body}</div>
-        )
-      })}
+            </>
+          )
+          return p.href ? (
+            <a key={p.slug} className="pj-card" href={p.href} target="_blank" rel="noreferrer" aria-label={`${p.name}: ${p.label}`} data-track={`proyecto:${p.slug}`} data-cursor-label="Ver web">{body}</a>
+          ) : (
+            <div key={p.slug} className="pj-card">{body}</div>
+          )
+        })}
+        <div className="pj-cta">
+          <p>¿Quieres una web así para tu negocio?</p>
+          <a className="button" href="#contacto" data-track="puente:proyectos" data-magnetic>Cuéntame tu proyecto <ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <div className="pj-progress" aria-hidden="true"><i /></div>
     </div>
   )
 }
