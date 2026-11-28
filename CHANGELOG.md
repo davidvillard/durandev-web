@@ -8,6 +8,15 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-alpha.6
+
+Mascota nueva: Polbo (rama `redesign-v2`, sin publicar).
+
+- Polbo, un pulpo gallego programando en un portátil, sustituye a la nube Orballo. Hace lo mismo: saluda, comenta secciones, señala y corrige el formulario, responde en el chat, se duerme y se despide en el pie; en vez de gotas, mueve los tentáculos
+- El bocadillo de la mascota sale encima de ella para no tapar los botones de la página
+- En el proceso, Polbo se para en el último paso y ya no pisa los textos de los pasos de arriba
+- El código de la mascota pasa a llamarse `Mascot` (`components/mascot.tsx`, `lib/mascot.ts`) para no depender del nombre
+
 ## 2.0.0-alpha.5
 
 Cambios pedidos tras revisar la alpha.4 (rama `redesign-v2`, sin publicar).

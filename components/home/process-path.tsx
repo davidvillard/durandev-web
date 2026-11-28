@@ -10,7 +10,7 @@ import { STEPS } from '@/lib/content'
 gsap.registerPlugin(useGSAP, ScrollTrigger, MotionPathPlugin)
 
 // The path is designed in a 1000×240 box and passes exactly through one stop per step. It is
-// redrawn at the real width so the SVG maps 1:1 to CSS pixels and Orballo can follow it directly.
+// redrawn at the real width so the SVG maps 1:1 to CSS pixels and Polbo can follow it directly.
 const HEIGHT = 240
 const STOPS = [
   { x: 125, y: 170 },
@@ -47,7 +47,7 @@ function stopFractions(svg: SVGSVGElement, width: number) {
 }
 
 /**
- * The four steps along a winding path. Scrolling draws the path and Orballo walks it, lighting up
+ * The four steps along a winding path. Scrolling draws the path and Polbo walks it, lighting up
  * each step as he reaches it. On small screens it becomes a vertical line that fills as you go.
  */
 export function ProcessPath() {
@@ -84,7 +84,8 @@ export function ProcessPath() {
           },
         })
         tl.fromTo('.v-path-fill', { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1 }, 0)
-          .fromTo('.v-path-walker', { xPercent: -50, yPercent: -88 }, { duration: 1, motionPath: { path: pathFor(width) } }, 0)
+          // Polbo stops at the last step while the line runs on to the edge.
+          .fromTo('.v-path-walker', { xPercent: -50, yPercent: -88 }, { duration: fractions[3], motionPath: { path: pathFor(width), end: fractions[3] } }, 0)
         return () => light(() => false)
       })
 
@@ -126,7 +127,7 @@ export function ProcessPath() {
               <path className="v-path-track" d={d} />
               <path className="v-path-fill" d={d} pathLength={1} />
             </svg>
-            <img className="v-path-walker" src="/orballo.svg" alt="" width={72} height={67} />
+            <img className="v-path-walker" src="/polbo.svg" alt="" width={72} height={67} />
           </div>
           <ol className="v-steps">
             {STEPS.map((step, i) => (

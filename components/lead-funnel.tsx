@@ -6,7 +6,7 @@ import { AnimatePresence, MotionConfig, motion, useInView } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { trackEvent } from '@/lib/track'
 import { LEAD_EVENT } from '@/lib/funnel'
-import { orballoSay } from '@/lib/orballo'
+import { mascotSay } from '@/lib/mascot'
 
 const questions = [
   { key: 'necesidad', label: 'Qué necesitas', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
@@ -74,15 +74,15 @@ export function LeadFunnel() {
       if (!res.ok) throw new Error(String(res.status))
       trackEvent('cta_submit', { ok: true })
       setStatus('sent')
-      orballoSay('¡Recibido! David te escribe en menos de 24 horas.')
+      mascotSay('¡Recibido! David te escribe en menos de 24 horas.')
     } catch {
       trackEvent('cta_submit', { ok: false })
       setStatus('error')
-      orballoSay('Vaya, no se ha enviado. Prueba otra vez o escribe a David por correo.', { mood: 'warn' })
+      mascotSay('Vaya, no se ha enviado. Prueba otra vez o escribe a David por correo.', { mood: 'warn' })
     }
   }
 
-  // Orballo points at the first field the browser rejects and says what is wrong.
+  // The mascot points at the first field the browser rejects and says what is wrong.
   const invalid = (event: FormEvent<HTMLFormElement>) => {
     const field = event.target as HTMLInputElement
     if (field !== field.form?.querySelector(':invalid')) return
@@ -94,7 +94,7 @@ export function LeadFunnel() {
           : field.value
             ? 'Ese correo no parece válido. ¿Lo revisas?'
             : 'Falta tu correo para enviarte la propuesta.'
-    orballoSay(text, { mood: 'warn', target: field })
+    mascotSay(text, { mood: 'warn', target: field })
   }
 
   const done = status === 'sent'

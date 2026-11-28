@@ -324,7 +324,7 @@ html.v-locked {
 }
 .v-hero-time {
   margin: 0;
-  /* leaves room for Orballo, who sits in the bottom-right corner */
+  /* leaves room for Polbo, who sits in the bottom-right corner */
   padding-right: clamp(0px, 8vw, 120px);
   color: var(--v-mist);
   font-size: 0.875rem;
@@ -817,19 +817,19 @@ div.v-work-row .v-work-go {
   }
 }
 
-/* ---- Process: a path Orballo walks along ---- */
+/* ---- Process: a path Polbo walks along ---- */
 .v-process {
   overflow: hidden;
   background: var(--v-graphite);
 }
 .v-path {
   position: relative;
-  height: 440px;
+  height: 490px;
   margin-top: 1rem;
 }
 .v-path-art {
   position: absolute;
-  top: 110px;
+  top: 150px;
   left: 0;
   width: 100%;
   height: 240px;
@@ -871,7 +871,7 @@ div.v-work-row .v-work-go {
 }
 .v-step {
   position: absolute;
-  top: calc(110px + var(--y));
+  top: calc(150px + var(--y));
   left: var(--x);
   width: min(23%, 15rem);
   padding-top: 1.6rem;
@@ -880,7 +880,8 @@ div.v-work-row .v-work-go {
 }
 .v-step.is-up {
   padding-top: 0;
-  padding-bottom: 1.6rem;
+  /* room for Polbo, who stands on the path below these steps */
+  padding-bottom: 4.75rem;
   transform: translate(-50%, -100%);
 }
 .v-step-dot {

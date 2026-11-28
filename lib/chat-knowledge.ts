@@ -1,5 +1,5 @@
 /**
- * Conocimiento del chatbot Orballo. Para enseñarle algo nuevo, añade un tema aquí.
+ * Conocimiento del chatbot Polbo. Para enseñarle algo nuevo, añade un tema aquí.
  * El asistente habla de David en tercera persona.
  *
  * - `keywords`: palabras o frases que el visitante puede escribir. Se comparan sin tildes ni mayúsculas.

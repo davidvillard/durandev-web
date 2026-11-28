@@ -3,24 +3,25 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { ORBALLO_EVENT, type OrballoMessage, type OrballoMood } from '@/lib/orballo'
+import { MASCOT_EVENT, type MascotMessage, type MascotMood } from '@/lib/mascot'
 
 gsap.registerPlugin(useGSAP)
 
-/** Sections Orballo comments on the first time they come into view. */
+/** Sections the mascot comments on the first time they come into view. */
 const HINTS: Record<string, string> = {
   trabajos: 'Estos son algunos proyectos de David. Pasa el ratón por encima.',
   proceso: 'Así trabaja David: cuatro pasos y sin sorpresas.',
   contacto: 'Tres preguntas y David te escribe en menos de 24 horas.',
 }
-const GREETING = '¡Hola! Soy Orballo. Si tienes dudas, pregúntame.'
-// Left arm pivot in the SVG's 120×112 viewBox; the arm points left at rest.
-const ARM_L = { x: 26, y: 83.5 }
+const GREETING = '¡Hola! Soy Polbo. Si tienes dudas, pregúntame.'
+// Tentacle pivots in the SVG's 120×112 viewBox; the left one points left at rest.
+const ARM_L = { x: 36, y: 58 }
+const ARM_R = '84 58'
 
-type Bubble = { text: string; mood: OrballoMood }
+type Bubble = { text: string; mood: MascotMood }
 
-/** The site's mascot: a Galician drizzle cloud with headphones that opens the chat. */
-export function Orballo({ name, open, talking, onToggle }: { name: string; open: boolean; talking: boolean; onToggle: () => void }) {
+/** The site's mascot, Polbo: a Galician octopus coding on a laptop. It opens the chat. */
+export function Mascot({ name, open, talking, onToggle }: { name: string; open: boolean; talking: boolean; onToggle: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const [bubble, setBubble] = useState<Bubble | null>(null)
@@ -32,24 +33,23 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
       reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduce.current) return
 
-      gsap.from('.orballo-figure', { y: 60, duration: 0.9, ease: 'back.out(1.6)', delay: 0.8 })
-      gsap.from('.orballo-figure', { autoAlpha: 0, duration: 0.4, delay: 0.8 })
-      const float = gsap.to('.orballo-figure', { y: -5, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.7 })
-      gsap.set('#orb-drops path', { autoAlpha: 0 })
-      gsap.to('#orb-drops path', { keyframes: { y: [-8, 0, 7], autoAlpha: [0, 1, 0] }, duration: 1.3, ease: 'none', stagger: { each: 0.45, repeat: -1 } })
+      gsap.from('.mascot-figure', { y: 60, duration: 0.9, ease: 'back.out(1.6)', delay: 0.8 })
+      gsap.from('.mascot-figure', { autoAlpha: 0, duration: 0.4, delay: 0.8 })
+      const float = gsap.to('.mascot-figure', { y: -5, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.7 })
+      gsap.fromTo('#m-legs path', { rotation: -7 }, { rotation: 7, transformOrigin: '50% 0%', duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.2 })
 
       let asleep = false
       let wokenOnce = false
       let nextBlink: gsap.core.Tween | undefined
       const blink = () => {
-        gsap.to('#orb-eyes', { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 })
+        gsap.to('#m-eyes', { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 })
         nextBlink = gsap.delayedCall(gsap.utils.random(2.2, 5), blink)
       }
       nextBlink = gsap.delayedCall(2.5, blink)
 
       // After a while without activity he falls asleep; any movement wakes him up.
       const zzz = gsap.timeline({ paused: true, repeat: -1 }).fromTo(
-        '#orb-zzz text',
+        '#m-zzz text',
         { autoAlpha: 0, x: 0, y: 0 },
         { keyframes: { autoAlpha: [0, 1, 0], x: [0, 5, 10], y: [0, -12, -24] }, duration: 2.4, ease: 'none', stagger: 0.8 },
       )
@@ -57,9 +57,9 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
         if (openRef.current) return void idle.restart(true)
         asleep = true
         nextBlink?.kill()
-        gsap.to('#orb-eyes', { scaleY: 0.12, transformOrigin: '50% 50%', duration: 0.7, ease: 'power2.inOut' })
+        gsap.to('#m-eyes', { scaleY: 0.12, transformOrigin: '50% 50%', duration: 0.7, ease: 'power2.inOut' })
         gsap.to(float, { timeScale: 0.4, duration: 1 })
-        gsap.set('#orb-zzz', { autoAlpha: 1 })
+        gsap.set('#m-zzz', { autoAlpha: 1 })
         zzz.restart()
       }
       const idle = gsap.delayedCall(25, sleep)
@@ -68,11 +68,11 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
         if (!asleep) return
         asleep = false
         zzz.pause(0)
-        gsap.set('#orb-zzz', { autoAlpha: 0 })
+        gsap.set('#m-zzz', { autoAlpha: 0 })
         gsap.to(float, { timeScale: 1, duration: 0.3 })
         gsap.timeline()
-          .to('#orb-eyes', { scaleY: 1.3, transformOrigin: '50% 50%', duration: 0.12 })
-          .to('#orb-eyes', { scaleY: 1, duration: 0.35, ease: 'back.out(3)' })
+          .to('#m-eyes', { scaleY: 1.3, transformOrigin: '50% 50%', duration: 0.12 })
+          .to('#m-eyes', { scaleY: 1, duration: 0.35, ease: 'back.out(3)' })
         gsap.fromTo(svg.current, { y: 0 }, { y: -12, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 })
         nextBlink = gsap.delayedCall(2, blink)
         if (!wokenOnce) {
@@ -83,16 +83,16 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
       const activity = ['pointermove', 'scroll', 'keydown', 'touchstart'] as const
       activity.forEach((type) => window.addEventListener(type, wake, { passive: true }))
 
-      // Eyes follow the cursor within a small radius.
-      const eyeX = gsap.quickTo('#orb-eyes', 'x', { duration: 0.4, ease: 'power3.out' })
-      const eyeY = gsap.quickTo('#orb-eyes', 'y', { duration: 0.4, ease: 'power3.out' })
+      // Pupils follow the cursor within a small radius.
+      const eyeX = gsap.quickTo('#m-pupils', 'x', { duration: 0.4, ease: 'power3.out' })
+      const eyeY = gsap.quickTo('#m-pupils', 'y', { duration: 0.4, ease: 'power3.out' })
       const onMove = (e: PointerEvent) => {
         const box = svg.current?.getBoundingClientRect()
         if (!box) return
         const dx = e.clientX - (box.left + box.width / 2)
         const dy = e.clientY - (box.top + box.height / 2)
         const len = Math.hypot(dx, dy) || 1
-        eyeX((dx / len) * 2.4)
+        eyeX((dx / len) * 2.2)
         eyeY((dy / len) * 2)
       }
       window.addEventListener('pointermove', onMove)
@@ -107,9 +107,9 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
   const wave = contextSafe(() => {
     if (reduce.current) return
     gsap.timeline()
-      .to('#orb-arm-r', { rotation: -55, svgOrigin: '94 83.5', duration: 0.25, ease: 'power2.out' })
-      .to('#orb-arm-r', { rotation: -25, svgOrigin: '94 83.5', duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut' })
-      .to('#orb-arm-r', { rotation: 0, svgOrigin: '94 83.5', duration: 0.35, ease: 'back.out(2)' })
+      .to('#m-arm-r', { rotation: -55, svgOrigin: ARM_R, duration: 0.25, ease: 'power2.out' })
+      .to('#m-arm-r', { rotation: -25, svgOrigin: ARM_R, duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut' })
+      .to('#m-arm-r', { rotation: 0, svgOrigin: ARM_R, duration: 0.35, ease: 'back.out(2)' })
   })
 
   const point = contextSafe((target: Element) => {
@@ -119,23 +119,23 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
     const px = box.left + (ARM_L.x / 120) * box.width
     const py = box.top + (ARM_L.y / 112) * box.height
     const angle = (Math.atan2(t.top + t.height / 2 - py, t.left + t.width / 2 - px) * 180) / Math.PI
-    // The arm rests pointing at 180°; keep it within what a cloud arm can do.
+    // The tentacle rests pointing at 180°; keep it within a believable reach.
     const rotation = gsap.utils.clamp(-45, 110, gsap.utils.wrap(-180, 180, angle - 180))
     gsap.timeline()
-      .to('#orb-arm-l', { rotation, svgOrigin: `${ARM_L.x} ${ARM_L.y}`, duration: 0.45, ease: 'back.out(2)' })
-      .to('#orb-arm-l', { rotation: 0, svgOrigin: `${ARM_L.x} ${ARM_L.y}`, duration: 0.5, ease: 'power2.inOut' }, '+=3.2')
+      .to('#m-arm-l', { rotation, svgOrigin: `${ARM_L.x} ${ARM_L.y}`, duration: 0.45, ease: 'back.out(2)' })
+      .to('#m-arm-l', { rotation: 0, svgOrigin: `${ARM_L.x} ${ARM_L.y}`, duration: 0.5, ease: 'power2.inOut' }, '+=3.2')
   })
 
   const shake = contextSafe(() => {
     if (reduce.current) return
-    gsap.fromTo('.orballo-figure', { x: -3 }, { x: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.3)' })
+    gsap.fromTo('.mascot-figure', { x: -3 }, { x: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.3)' })
   })
 
   const openRef = useRef(open)
   openRef.current = open
 
   // Kept in a ref so the listeners below are attached once and always call the latest version.
-  const say = useRef<(message: OrballoMessage) => void>(() => {})
+  const say = useRef<(message: MascotMessage) => void>(() => {})
   say.current = (message) => {
     if (openRef.current) return
     clearTimeout(hideTimer.current)
@@ -149,16 +149,16 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
 
   // Messages from the rest of the page (the form, for example).
   useEffect(() => {
-    const onSay = (e: Event) => say.current((e as CustomEvent<OrballoMessage>).detail)
-    window.addEventListener(ORBALLO_EVENT, onSay)
-    return () => window.removeEventListener(ORBALLO_EVENT, onSay)
+    const onSay = (e: Event) => say.current((e as CustomEvent<MascotMessage>).detail)
+    window.addEventListener(MASCOT_EVENT, onSay)
+    return () => window.removeEventListener(MASCOT_EVENT, onSay)
   }, [])
 
   // Greeting once per visit, then one comment per section.
   useEffect(() => {
     let greeted = false
     try {
-      greeted = sessionStorage.getItem('orballo-greeted') === '1'
+      greeted = sessionStorage.getItem('mascot-greeted') === '1'
     } catch {
       // storage blocked: greet every time
     }
@@ -166,7 +166,7 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
       ? undefined
       : setTimeout(() => {
           try {
-            sessionStorage.setItem('orballo-greeted', '1')
+            sessionStorage.setItem('mascot-greeted', '1')
           } catch {}
           say.current({ text: GREETING })
           waveRef.current()
@@ -230,9 +230,9 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
   useGSAP(
     () => {
       if (!talking || reduce.current) return
-      gsap.set('#orb-smile', { autoAlpha: 0 })
-      gsap.set('#orb-mouth', { autoAlpha: 1 })
-      gsap.fromTo('#orb-mouth', { scaleY: 0.3 }, { scaleY: 1, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+      gsap.set('#m-smile', { autoAlpha: 0 })
+      gsap.set('#m-mouth', { autoAlpha: 1 })
+      gsap.fromTo('#m-mouth', { scaleY: 0.3 }, { scaleY: 1, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: -1, ease: 'sine.inOut' })
     },
     { scope: root, dependencies: [talking], revertOnUpdate: true },
   )
@@ -240,60 +240,60 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
   useEffect(() => () => clearTimeout(hideTimer.current), [])
 
   return (
-    <div className="orballo" ref={root}>
+    <div className="mascot" ref={root}>
       {bubble && !open && (
-        <button type="button" className={`orballo-bubble is-${bubble.mood}`} onClick={onToggle}>
+        <button type="button" className={`mascot-bubble is-${bubble.mood}`} onClick={onToggle}>
           {bubble.text}
         </button>
       )}
       <p className="sr-only" aria-live="polite">{bubble && !open ? bubble.text : ''}</p>
       <button
         type="button"
-        className={open ? 'orballo-btn is-open' : 'orballo-btn'}
+        className={open ? 'mascot-btn is-open' : 'mascot-btn'}
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="orb-panel"
         aria-label={open ? `Cerrar chat con ${name}` : `Abrir chat con ${name}`}
       >
-        <span className="orballo-figure">
-          <OrballoArt ref={svg} />
+        <span className="mascot-figure">
+          <MascotArt ref={svg} />
         </span>
       </button>
     </div>
   )
 }
 
-/** The mascot drawing. Ids are scoped by the component's GSAP context. */
-export function OrballoArt({ ref, className }: { ref?: React.Ref<SVGSVGElement>; className?: string }) {
+/** Polbo's drawing. Ids are scoped by the component's GSAP context. */
+export function MascotArt({ ref, className }: { ref?: React.Ref<SVGSVGElement>; className?: string }) {
   return (
     <svg ref={ref} className={className} viewBox="0 0 120 112" aria-hidden="true" focusable="false">
-      <g id="orb-drops" fill="#c7c7cc">
-        <path d="M44 98c2.5 4 3 6 0 8.5-3-2.5-2.5-4.5 0-8.5z" />
-        <path d="M60 102c2.5 4 3 6 0 8.5-3-2.5-2.5-4.5 0-8.5z" />
-        <path d="M76 98c2.5 4 3 6 0 8.5-3-2.5-2.5-4.5 0-8.5z" />
+      <g id="m-legs" fill="none" stroke="#ff7a1a" strokeWidth="7" strokeLinecap="round">
+        <path d="M44 84q-7 9-3 17q3 5 8 2" /><path d="M54 86q-3 9 1 16" /><path d="M66 86q3 9-1 16" /><path d="M76 84q7 9 3 17q-3 5-8 2" />
       </g>
-      <rect id="orb-arm-l" x="8" y="78" width="18" height="11" rx="5.5" fill="#d9d9de" />
-      <rect id="orb-arm-r" x="94" y="78" width="18" height="11" rx="5.5" fill="#d9d9de" />
-      <g fill="#d9d9de">
-        <circle cx="34" cy="66" r="18" /><circle cx="49" cy="47" r="20" /><circle cx="72" cy="43" r="22" /><circle cx="88" cy="62" r="19" /><ellipse cx="61" cy="76" rx="44" ry="17" />
+      <g fill="none" stroke="#ff7a1a" strokeWidth="7" strokeLinecap="round">
+        <path id="m-arm-l" d="M36 58C26 61 15 59 11 51C9 46 14 43 17 47" />
+        <path id="m-arm-r" d="M84 58C94 61 105 59 109 51C111 46 106 43 103 47" />
       </g>
-      <g fill="#f5f5f7">
-        <circle cx="34" cy="64" r="16.5" /><circle cx="49" cy="45" r="18.5" /><circle cx="72" cy="41" r="20.5" /><circle cx="88" cy="60" r="17.5" /><ellipse cx="61" cy="73" rx="42" ry="15" />
+      <ellipse cx="60" cy="42" rx="30" ry="28" fill="#ff7a1a" />
+      <ellipse cx="49" cy="27" rx="10" ry="5.5" fill="#ff9a4d" />
+      <circle cx="79" cy="33" r="3" fill="#e8650a" /><circle cx="39" cy="45" r="2.4" fill="#e8650a" /><circle cx="73" cy="21" r="2" fill="#e8650a" />
+      <rect x="37" y="80" width="46" height="6" rx="3" fill="#8e8e93" />
+      <rect x="42" y="60" width="36" height="22" rx="4" fill="#2c2c2e" />
+      <rect x="47" y="65" width="12" height="2.5" rx="1.2" fill="#ff7a1a" /><rect x="47" y="70" width="20" height="2.5" rx="1.2" fill="#a1a1a6" /><rect x="47" y="75" width="15" height="2.5" rx="1.2" fill="#a1a1a6" />
+      <ellipse cx="45" cy="81" rx="5" ry="3.5" fill="#ff7a1a" /><ellipse cx="75" cy="81" rx="5" ry="3.5" fill="#ff7a1a" />
+      <g id="m-eyes">
+        <circle cx="48" cy="40" r="7.5" fill="#fff" /><circle cx="72" cy="40" r="7.5" fill="#fff" />
+        <g id="m-pupils">
+          <circle cx="49.5" cy="41" r="3.8" fill="#1c1c1e" /><circle cx="73.5" cy="41" r="3.8" fill="#1c1c1e" />
+          <circle cx="50.8" cy="39.6" r="1.2" fill="#fff" /><circle cx="74.8" cy="39.6" r="1.2" fill="#fff" />
+        </g>
       </g>
-      <path d="M20 52C16 0 104 0 100 52" fill="none" stroke="#2c2c2e" strokeWidth="6" strokeLinecap="round" />
-      <rect x="12" y="48" width="16" height="26" rx="7" fill="#ff7a1a" /><rect x="25" y="52" width="5" height="18" rx="2.5" fill="#2c2c2e" />
-      <rect x="92" y="48" width="16" height="26" rx="7" fill="#ff7a1a" /><rect x="90" y="52" width="5" height="18" rx="2.5" fill="#2c2c2e" />
-      <g fill="#ff7a1a" opacity=".35"><ellipse cx="42" cy="71" rx="5" ry="3" /><ellipse cx="78" cy="71" rx="5" ry="3" /></g>
-      <g id="orb-eyes">
-        <ellipse cx="50" cy="61" rx="4.6" ry="6" fill="#1c1c1e" /><circle cx="51.6" cy="58.6" r="1.6" fill="#fff" />
-        <ellipse cx="70" cy="61" rx="4.6" ry="6" fill="#1c1c1e" /><circle cx="71.6" cy="58.6" r="1.6" fill="#fff" />
-      </g>
-      <path id="orb-smile" d="M55 71q5 5 10 0" fill="none" stroke="#1c1c1e" strokeWidth="2.4" strokeLinecap="round" />
-      <ellipse id="orb-mouth" cx="60" cy="73" rx="3.6" ry="3.2" fill="#1c1c1e" opacity="0" />
-      <g id="orb-zzz" fill="#a1a1a6" fontWeight="700" fontFamily="var(--font-poppins), sans-serif" opacity="0">
-        <text x="98" y="30" fontSize="11">z</text>
-        <text x="98" y="30" fontSize="14">z</text>
-        <text x="98" y="30" fontSize="17">Z</text>
+      <path id="m-smile" d="M54 52q6 5 12 0" fill="none" stroke="#7a2e00" strokeWidth="2.4" strokeLinecap="round" />
+      <ellipse id="m-mouth" cx="60" cy="54" rx="3.4" ry="3" fill="#7a2e00" opacity="0" />
+      <g id="m-zzz" fill="#a1a1a6" fontWeight="700" fontFamily="var(--font-poppins), sans-serif" opacity="0">
+        <text x="96" y="20" fontSize="11">z</text>
+        <text x="96" y="20" fontSize="14">z</text>
+        <text x="96" y="20" fontSize="17">Z</text>
       </g>
     </svg>
   )

@@ -1754,7 +1754,7 @@ h3,
   }
 }
 
-/* ---- Chatbot (Orballo) ---- */
+/* ---- Chatbot ---- */
 .orb {
   position: fixed;
   right: 22px;
@@ -2171,14 +2171,14 @@ h3,
   cursor: default;
 }
 
-/* ---- Orballo, the mascot ---- */
-.orballo {
+/* ---- The mascot ---- */
+.mascot {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
-.orballo-btn {
+.mascot-btn {
   display: block;
   width: 104px;
   padding: 0;
@@ -2188,28 +2188,28 @@ h3,
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.orballo-btn:hover {
+.mascot-btn:hover {
   transform: scale(1.06) rotate(-3deg);
 }
-.orballo-btn.is-open {
+.mascot-btn.is-open {
   transform: scale(0.82);
 }
-.orballo-btn:focus-visible {
+.mascot-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 1rem;
 }
-.orballo-figure,
-.orballo-figure svg {
+.mascot-figure,
+.mascot-figure svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.orballo-bubble {
+.mascot-bubble {
   position: absolute;
-  right: 70px;
-  bottom: 84px;
+  right: 0;
+  bottom: calc(100% + 8px);
   width: max-content;
   max-width: min(17rem, calc(100vw - 7rem));
   padding: 0.75rem 1rem;
@@ -2223,29 +2223,28 @@ h3,
   text-align: left;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
   cursor: pointer;
-  animation: orballo-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: mascot-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.orballo-bubble.is-warn {
+.mascot-bubble.is-warn {
   border: 2px solid var(--cta);
 }
-@keyframes orballo-pop {
+@keyframes mascot-pop {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.92);
   }
 }
 @media (max-width: 640px) {
-  .orballo-btn {
+  .mascot-btn {
     width: 72px;
   }
-  .orballo-bubble {
-    right: 52px;
-    bottom: 66px;
+  .mascot-bubble {
+    right: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orballo-btn,
-  .orballo-bubble {
+  .mascot-btn,
+  .mascot-bubble {
     transition: none;
     animation: none;
   }

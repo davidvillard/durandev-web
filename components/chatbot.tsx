@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowUp, ArrowUpRight, X } from 'lucide-react'
 import { reply, TOPICS, type Memory } from '@/lib/chat-knowledge'
-import { Orballo } from '@/components/orballo'
+import { Mascot } from '@/components/mascot'
 import { trackEvent } from '@/lib/track'
 
-const NAME = 'Orballo'
+const NAME = 'Polbo'
 
 type Message = { id: number; from: 'bot' | 'user'; text: string }
 
@@ -92,7 +92,7 @@ export function Chatbot() {
             transition={{ duration: reduce ? 0 : 0.35, ease }}
           >
             <header className="orb-head">
-              <img className="orb-avatar" src="/orballo.svg" alt="" width={36} height={34} />
+              <img className="orb-avatar" src="/polbo.svg" alt="" width={36} height={34} />
               <div>
                 <strong>{NAME}</strong>
                 <span><b className="orb-dot" aria-hidden="true" />En línea</span>
@@ -156,7 +156,7 @@ export function Chatbot() {
         )}
       </AnimatePresence>
 
-      <Orballo name={NAME} open={open} talking={typing} onToggle={toggle} />
+      <Mascot name={NAME} open={open} talking={typing} onToggle={toggle} />
     </div>
   )
 }
