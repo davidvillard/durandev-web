@@ -193,17 +193,17 @@ export function Orballo({ name, open, talking, onToggle }: { name: string; open:
     }
 
     // At the footer he says goodbye and the big wordmark hops letter by letter.
-    const footer = document.querySelector('.bwf')
+    const footer = document.querySelector('.v-footer')
     const hops: ReturnType<typeof setTimeout>[] = []
     const goodbye = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
         goodbye.disconnect()
-        const word = footer?.querySelector('.bwf-word') ?? footer
-        say.current({ text: '¡Gracias por pasarte! Si te animas, el formulario está justo arriba.', target: word })
+        const word = footer?.querySelector('.v-footer-mail') ?? footer
+        say.current({ text: '¡Gracias por pasarte! Si te animas, escríbele a David aquí.', target: word })
         waveRef.current()
         if (reduce.current) return
-        footer?.querySelectorAll('.bwf-l').forEach((letter, i) => {
+        footer?.querySelectorAll('.v-footer-word span[aria-hidden]').forEach((letter, i) => {
           hops.push(setTimeout(() => letter.classList.add('is-hop'), 500 + i * 90))
         })
       },

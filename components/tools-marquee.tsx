@@ -62,7 +62,7 @@ export function ToolsMarquee() {
 
   return (
     <section className="marquee" aria-label="Herramientas y tecnologías" ref={root}>
-      <span className="marquee-label">HERRAMIENTAS</span>
+      <span className="marquee-label">Herramientas</span>
       <div className="marquee-window">
         <div className="marquee-track">
           <Row />

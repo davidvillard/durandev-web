@@ -8,6 +8,21 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-alpha.4
+
+Estructura nueva en todas las secciones, con el mismo contenido (rama `redesign-v2`, sin publicar).
+
+- Cabecera: logo, "Pide presupuesto" y un menú a pantalla completa con enlaces grandes (se cierra con Escape)
+- Hero: el titular ocupa todo el ancho y lleva la foto de David dentro, en una cápsula entre las palabras; debajo, la hora real de Vigo
+- Servicios: nombres grandes a la izquierda y un escenario con una mini demo de cada uno (la web se monta, el carrito suma, tu negocio sube al primer resultado, el mantenimiento se marca como hecho). En escritorio cambian con el scroll; en móvil son pestañas
+- Proyectos: índice de nombres en filas; con ratón, la captura flota junto al cursor; en móvil cada fila muestra su captura
+- Proceso: un camino que se dibuja con el scroll y que Orballo recorre parando en los cuatro pasos; en móvil, una línea vertical que se llena
+- Sobre mí: una entrevista en burbujas de chat, Orballo pregunta y David responde
+- Preguntas: lista a la izquierda y la respuesta grande a la derecha; acordeón en móvil
+- Contacto: una ficha "Tu proyecto" que se rellena según respondes, y opciones en filas grandes
+- Pie: "¿Hablamos?" gigante, el correo y los enlaces; Orballo se despide señalando el correo y las letras saltan
+- El contenido vive en `lib/content.ts`; se eliminan los componentes de la estructura anterior
+
 ## 2.0.0-alpha.3
 
 Proceso, "Sobre mí", pie y un Orballo con más vida (rama `redesign-v2`, sin publicar).

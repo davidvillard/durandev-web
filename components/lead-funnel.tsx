@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, MotionConfig, motion, useInView } from 'motion/react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { trackEvent } from '@/lib/track'
 import { LEAD_EVENT } from '@/lib/funnel'
 import { orballoSay } from '@/lib/orballo'
 
 const questions = [
-  { key: 'necesidad', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
-  { key: 'plazo', title: '¿Para cuándo lo quieres?', options: ['Lo antes posible', 'En 1–3 meses', 'Solo estoy mirando'] },
-  { key: 'zona', title: '¿Dónde está tu negocio?', options: ['En Vigo', 'En Galicia', 'Fuera de Galicia'] },
+  { key: 'necesidad', label: 'Qué necesitas', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
+  { key: 'plazo', label: 'Para cuándo', title: '¿Para cuándo lo quieres?', options: ['Lo antes posible', 'En 1–3 meses', 'Solo estoy mirando'] },
+  { key: 'zona', label: 'Dónde está tu negocio', title: '¿Dónde está tu negocio?', options: ['En Vigo', 'En Galicia', 'Fuera de Galicia'] },
 ] as const
 
 const EMAIL_STEP = questions.length
@@ -98,72 +98,92 @@ export function LeadFunnel() {
   }
 
   const done = status === 'sent'
-  const label = done ? 'Enviado' : step < EMAIL_STEP ? `${step + 1} / ${questions.length}` : 'Último paso'
-  const summary = questions.map((q) => answers[q.key]).filter(Boolean)
+  const label = done ? 'Enviado' : step < EMAIL_STEP ? `Pregunta ${step + 1} de ${questions.length}` : 'Último paso'
+  const progress = done ? 1 : step / (questions.length + 1)
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="closing-cta lf" id="contacto" ref={ref}>
-        <div className="container">
-          <div className="lf-meta" role="progressbar" aria-label="Progreso" aria-valuemin={1} aria-valuemax={questions.length + 1} aria-valuenow={done ? questions.length + 1 : step + 1} aria-valuetext={label}>
-            <span className="lf-dots" aria-hidden="true">
-              {questions.map((q, i) => (
-                <i key={q.key} data-on={done || i <= step} />
+      <section className="v-contact" id="contacto" ref={ref}>
+        <div className="v-wrap v-contact-in">
+          <aside className="v-ticket" aria-label="Tu proyecto" data-done={done}>
+            <p className="v-ticket-title">Tu proyecto</p>
+            <dl>
+              {questions.map((q) => (
+                <div key={q.key} data-filled={Boolean(answers[q.key])}>
+                  <dt>{q.label}</dt>
+                  <dd>{answers[q.key] ?? 'Por elegir'}</dd>
+                </div>
               ))}
-            </span>
-            <span className="lf-count">{label}</span>
+              <div data-filled={Boolean(name.trim())}>
+                <dt>Nombre</dt>
+                <dd>{name.trim() || 'Por escribir'}</dd>
+              </div>
+              <div data-filled={Boolean(email.trim())}>
+                <dt>Correo</dt>
+                <dd>{email.trim() || 'Por escribir'}</dd>
+              </div>
+            </dl>
+            <div className="v-ticket-bar" role="progressbar" aria-label="Progreso" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-valuetext={label}>
+              <i style={{ transform: `scaleX(${progress})` }} />
+            </div>
+            <p className="v-ticket-status">{label}</p>
+            {done && <span className="v-ticket-stamp">Enviado</span>}
+          </aside>
+
+          <div className="v-contact-main">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={done ? 'done' : step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.28 }}>
+                {done ? (
+                  <>
+                    <h2 ref={headingRef} tabIndex={-1} className="v-contact-q">Recibido, {name.trim().split(' ')[0]}.</h2>
+                    <p className="v-contact-sub">Te escribo en menos de 24 horas.</p>
+                  </>
+                ) : step < EMAIL_STEP ? (
+                  <>
+                    <h2 ref={headingRef} tabIndex={-1} className="v-contact-q">{questions[step].title}</h2>
+                    <div className="v-opts" role="group" aria-label={questions[step].title}>
+                      {questions[step].options.map((option) => (
+                        <button key={option} type="button" className="v-opt" data-selected={answers[questions[step].key] === option} onClick={() => choose(questions[step].key, option)}>
+                          <span aria-hidden="true" />
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <form className="v-contact-form" onSubmit={submit} onInvalidCapture={invalid}>
+                    <h2 ref={headingRef} tabIndex={-1} className="v-contact-q">¿Dónde te envío la propuesta?</h2>
+                    <label className="v-field">
+                      <span>Tu nombre</span>
+                      <input type="text" name="name" required maxLength={80} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} />
+                    </label>
+                    <label className="v-field">
+                      <span>Tu correo</span>
+                      <input type="email" name="email" required autoComplete="email" inputMode="email" placeholder="tu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    </label>
+                    <input className="lf-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                    <label className="v-consent">
+                      <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                      <span>
+                        Acepto que me escribas y la <Link href="/politica-de-privacidad">política de privacidad</Link>.
+                      </span>
+                    </label>
+                    <button type="submit" className="v-btn v-btn-lg" disabled={status === 'sending'}>
+                      {status === 'sending' ? 'Enviando…' : 'Quiero mi propuesta'}
+                    </button>
+                    <p className="v-contact-note">Te respondo en menos de 24 horas.</p>
+                    <p className="v-contact-error" role="alert">{status === 'error' ? 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a davidvillarduran@icloud.com.' : ''}</p>
+                  </form>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            {!done && step > 0 && (
+              <button type="button" className="v-back" onClick={() => setStep((s) => Math.max(0, s - 1))}>
+                <ArrowLeft size={18} aria-hidden="true" /> Atrás
+              </button>
+            )}
           </div>
-
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={done ? 'done' : step} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
-              {done ? (
-                <>
-                  <h2 ref={headingRef} tabIndex={-1} className="lf-q">Recibido, {name.trim().split(' ')[0]}.</h2>
-                  <p className="lf-sub">Te escribo en menos de 24 horas.</p>
-                </>
-              ) : step < EMAIL_STEP ? (
-                <>
-                  <h2 ref={headingRef} tabIndex={-1} className="lf-q">{questions[step].title}</h2>
-                  <div className="lf-options" role="group" aria-label={questions[step].title}>
-                    {questions[step].options.map((option) => (
-                      <button key={option} type="button" className="lf-opt" data-selected={answers[questions[step].key] === option} onClick={() => choose(questions[step].key, option)}>
-                        {option}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <form className="lf-form" onSubmit={submit} onInvalidCapture={invalid}>
-                  <h2 ref={headingRef} tabIndex={-1} className="lf-q">¿Dónde te envío la propuesta?</h2>
-                  {summary.length > 0 && (
-                    <ul className="lf-chips" aria-label="Tus respuestas">
-                      {summary.map((a) => <li key={a}>{a}</li>)}
-                    </ul>
-                  )}
-                  <input className="lf-email" type="text" name="name" required maxLength={80} autoComplete="given-name" placeholder="Tu nombre" aria-label="Tu nombre" value={name} onChange={(e) => setName(e.target.value)} />
-                  <input className="lf-email" type="email" name="email" required autoComplete="email" inputMode="email" placeholder="tu@email.com" aria-label="Tu email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  <input className="lf-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
-                  <label className="lf-consent">
-                    <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                    <span>
-                      Acepto que me escribas y la <Link href="/politica-de-privacidad">política de privacidad</Link>.
-                    </span>
-                  </label>
-                  <button type="submit" className="lf-submit" disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Enviando…' : <>Quiero mi propuesta <ArrowRight size={22} aria-hidden="true" /></>}
-                  </button>
-                  <p className="lf-note">Te respondo en menos de 24 horas.</p>
-                  <p className="lf-error" role="alert">{status === 'error' ? 'No se ha podido enviar. Inténtalo de nuevo o escríbeme a davidvillarduran@icloud.com.' : ''}</p>
-                </form>
-              )}
-            </motion.div>
-          </AnimatePresence>
-
-          {!done && step > 0 && (
-            <button type="button" className="lf-back" onClick={() => setStep((s) => Math.max(0, s - 1))}>
-              <ArrowLeft size={18} aria-hidden="true" /> Atrás
-            </button>
-          )}
         </div>
       </section>
     </MotionConfig>

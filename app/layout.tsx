@@ -5,6 +5,7 @@ import { AnalyticsConsent } from '@/components/analytics-consent'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 import './component-styles.css'
+import './redesign.css'
 
 const inter = Inter({
   subsets: ['latin'],
