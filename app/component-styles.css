@@ -425,8 +425,9 @@ h3 {
 }
 .consent-actions .is-primary {
   border-color: transparent;
-  background: var(--accent);
-  color: #fff;
+  background: var(--cta);
+  color: #000;
+  font-weight: 600;
 }
 
 .orb-form {

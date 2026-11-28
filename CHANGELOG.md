@@ -8,6 +8,10 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.1
+
+- El botón "Aceptar" del aviso de cookies se veía blanco sobre blanco; ahora es naranja con texto negro
+
 ## 2.0.0
 
 Rediseño completo publicado. Reúne las versiones 2.0.0-alpha.1 a 2.0.0-rc.1:
