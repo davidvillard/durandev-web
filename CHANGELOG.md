@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0
+
+Rediseño completo publicado. Reúne las versiones 2.0.0-alpha.1 a 2.0.0-rc.1:
+
+- Todas las secciones con estructura nueva y el mismo contenido: hero de píxeles con negocio rotando, servicios con mini demos, proyectos en índice con vista previa flotante, proceso como camino, "Sobre mí" con tarjetas apiladas, preguntas en dos columnas y contacto con ficha que se rellena
+- Polbo, la mascota: saluda, comenta secciones, corrige el formulario, responde en el chat, se duerme y se despide
+- Scroll suave (Lenis) y animaciones con GSAP; todo respeta "reducir movimiento"
+- Cabecera con menú a pantalla completa y cursor propio con botones magnéticos
+- Limpieza de CSS, dependencias y archivos antiguos, y mejoras de accesibilidad
+
 ## 2.0.0-rc.1
 
 Pulido antes de publicar (rama `redesign-v2`, sin publicar).
