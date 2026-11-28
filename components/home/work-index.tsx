@@ -63,7 +63,7 @@ export function WorkIndex() {
             const inner = (
               <>
                 <img className="v-work-thumb" src={`/proyectos/${p.slug}.webp`} alt="" loading="lazy" />
-                <span className="v-work-name">{p.name}</span>
+                <h3 className="v-work-name">{p.name}</h3>
                 <span className="v-work-blurb">{p.blurb}</span>
                 <span className="v-work-stack">{p.stack.join(', ')}</span>
                 <span className="v-work-go">{p.label}</span>

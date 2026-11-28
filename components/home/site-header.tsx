@@ -24,17 +24,22 @@ export function SiteHeader() {
     window.addEventListener('keydown', onKey)
     document.documentElement.classList.add('v-locked')
     smoothScroll.lenis?.stop()
+    // Everything behind the menu goes inert so keyboard focus stays inside it.
+    const behind = document.querySelectorAll('main, footer, .orb')
+    behind.forEach((el) => el.setAttribute('inert', ''))
     menu.current?.querySelector('a')?.focus()
     return () => {
       window.removeEventListener('keydown', onKey)
       document.documentElement.classList.remove('v-locked')
       smoothScroll.lenis?.start()
+      behind.forEach((el) => el.removeAttribute('inert'))
       toggle.current?.focus()
     }
   }, [open])
 
   return (
     <header className={`v-header${scrolled ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
+      <a className="v-skip" href="#servicios">Saltar al contenido</a>
       <div className="v-wrap v-header-in">
         <a href="#top" className="v-brand" onClick={() => setOpen(false)}>
           <img src="/logo.png" alt="" width={22} height={25} />

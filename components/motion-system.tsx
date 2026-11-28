@@ -42,7 +42,18 @@ export function MotionSystem() {
         })
       }
 
+      // A link to a section (/#contacto) lands there once the pinned sections have their real size.
+      const hash = window.location.hash
+      const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+      const toHash = target
+        ? window.setTimeout(() => {
+            ScrollTrigger.refresh()
+            lenis.scrollTo(target, { immediate: true, force: true })
+          }, 350)
+        : undefined
+
       return () => {
+        window.clearTimeout(toHash)
         gsap.ticker.remove(tick)
         lenis.destroy()
         smoothScroll.lenis = null

@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-rc.1
+
+Pulido antes de publicar (rama `redesign-v2`, sin publicar).
+
+- Limpieza: unas 2.850 líneas de CSS de la estructura anterior que ya nada usaba
+- Fuera dependencias sin uso (`@base-ui/react`, `class-variance-authority`, `clsx`, `shadcn`, `tailwind-merge`, `tw-animate-css`) y archivos sin uso (la foto antigua de 880 KB, `david-hero.webp`, placeholders, `components.json`, `lib/utils.ts`)
+- Los logos de herramientas se sirven desde la propia web (`public/tools/`) en vez de svgl.app
+- Accesibilidad: enlace "Saltar al contenido", el resto de la página queda inactivo con el menú abierto, los nombres de proyectos son títulos y suben de contraste los textos apagados (ficha de contacto y pasos del proceso)
+- Los enlaces directos a una sección (`/#contacto`) bajan a ella al cargar la página
+
 ## 2.0.0-alpha.6
 
 Mascota nueva: Polbo (rama `redesign-v2`, sin publicar).

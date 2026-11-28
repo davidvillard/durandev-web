@@ -8,13 +8,13 @@ import { useGSAP } from '@gsap/react'
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const tools = [
-  { name: 'Next.js', logo: 'https://svgl.app/library/nextjs_icon_dark.svg' },
-  { name: 'React', logo: 'https://svgl.app/library/react_dark.svg' },
-  { name: 'TypeScript', logo: 'https://svgl.app/library/typescript.svg' },
-  { name: 'WordPress', logo: 'https://svgl.app/library/wordpress.svg' },
+  { name: 'Next.js', logo: '/tools/nextjs_icon_dark.svg' },
+  { name: 'React', logo: '/tools/react_dark.svg' },
+  { name: 'TypeScript', logo: '/tools/typescript.svg' },
+  { name: 'WordPress', logo: '/tools/wordpress.svg' },
   { name: 'WooCommerce', logo: '' },
-  { name: 'Figma', logo: 'https://svgl.app/library/figma.svg' },
-  { name: 'Docker', logo: 'https://svgl.app/library/docker.svg' },
+  { name: 'Figma', logo: '/tools/figma.svg' },
+  { name: 'Docker', logo: '/tools/docker.svg' },
   { name: 'GSAP', logo: '' },
 ]
 

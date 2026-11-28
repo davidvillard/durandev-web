@@ -100,6 +100,21 @@ html.v-locked {
 }
 
 /* ---- Header and menu ---- */
+.v-skip {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 80;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: var(--v-paper);
+  color: var(--v-ink) !important;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.v-skip:focus-visible {
+  top: 1rem;
+}
 .v-header {
   position: fixed;
   inset: 0 0 auto;
@@ -738,6 +753,7 @@ html.v-locked {
   display: none;
 }
 .v-work-name {
+  margin: 0;
   font: 700 clamp(1.8rem, 4.2vw, 3.6rem)/1 var(--v-display);
   letter-spacing: -0.045em;
   transition: transform 0.5s var(--v-ease);
@@ -927,7 +943,7 @@ div.v-work-row .v-work-go {
   color: var(--v-mist);
   font-size: 0.9375rem;
   line-height: 1.5;
-  opacity: 0.55;
+  opacity: 0.85;
   transition:
     opacity 0.4s,
     color 0.4s;
@@ -1177,7 +1193,7 @@ div.v-work-row .v-work-go {
 .v-ticket dd {
   margin: 0;
   overflow-wrap: anywhere;
-  color: #48484a;
+  color: var(--v-mist);
   font-weight: 600;
   transition: color 0.3s;
 }
