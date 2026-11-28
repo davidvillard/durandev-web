@@ -350,21 +350,6 @@ h3,
   place-items: end center;
   min-height: 34rem;
 }
-.mh-rain {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.mh-rain canvas {
-  display: block;
-  animation: mh-rain-in 2s ease-out both;
-}
-@keyframes mh-rain-in {
-  from {
-    opacity: 0;
-  }
-}
 .mh-words {
   --mh-gap: 0;
   position: absolute;

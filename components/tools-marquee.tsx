@@ -16,7 +16,6 @@ const tools = [
   { name: 'Figma', logo: 'https://svgl.app/library/figma.svg' },
   { name: 'Docker', logo: 'https://svgl.app/library/docker.svg' },
   { name: 'GSAP', logo: '' },
-  { name: 'Three.js', logo: 'https://svgl.app/library/threejs-light.svg' },
 ]
 
 function Row({ hidden }: { hidden?: boolean }) {

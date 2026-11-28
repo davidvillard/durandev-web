@@ -274,68 +274,64 @@ html.v-locked {
 .v-line > span {
   display: inline-block;
 }
-.v-hero-pill {
-  position: relative;
-  top: 0.04em;
-  display: inline-block;
-  width: 1.9em;
-  height: 0.78em;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--v-graphite);
-  vertical-align: baseline;
-  transform-origin: left center;
-}
-.v-hero-pill img {
-  display: block;
+.v-hero-field {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  transform: scale(1.8);
-  transform-origin: 50% 34%;
+}
+.v-hero-for {
+  margin: 1.1rem 0 0;
+  color: var(--v-soft);
+  font: 700 clamp(1.4rem, 3.2vw, 2.75rem)/1.15 var(--v-display);
+  letter-spacing: -0.035em;
+}
+.v-hero-roll {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  color: var(--v-paper);
+  vertical-align: bottom;
+}
+.v-hero-roll > span {
+  display: block;
+  width: max-content;
+  height: 1.15em;
+  white-space: nowrap;
 }
 .v-hero-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 32rem) auto;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: end;
-  gap: 2rem;
+  align-items: flex-end;
+  gap: 1.5rem 2rem;
   margin-top: clamp(2rem, 5vh, 3.5rem);
   padding-top: 1.75rem;
   border-top: 1px solid var(--v-line);
 }
+.v-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
 .v-hero-lead {
+  max-width: 32rem;
   margin: 0;
   color: var(--v-soft);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.55;
 }
-.v-hero-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.9rem;
-  /* leaves room for Orballo, who sits in the bottom-right corner */
-  padding-right: clamp(0px, 8vw, 120px);
-}
 .v-hero-time {
   margin: 0;
+  /* leaves room for Orballo, who sits in the bottom-right corner */
+  padding-right: clamp(0px, 8vw, 120px);
   color: var(--v-mist);
   font-size: 0.875rem;
 }
 .v-hero-time time {
   color: var(--v-paper);
   font-variant-numeric: tabular-nums;
-}
-@media (max-width: 720px) {
-  .v-hero-foot {
-    grid-template-columns: 1fr;
-  }
-  .v-hero-cta {
-    align-items: flex-start;
-    padding-right: 0;
-  }
 }
 
 /* ---- Services: names on the left, a live demo on the stage ---- */
@@ -1006,91 +1002,71 @@ div.v-work-row .v-work-go {
   }
 }
 
-/* ---- About: Orballo interviews David ---- */
+/* ---- About: what David does, and why, as stacking cards ---- */
 .v-about-in {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
 }
-.v-about .v-h2 {
+.v-about-side {
   position: sticky;
   top: 7rem;
 }
-.v-chat {
+.v-about-title {
+  max-width: 16ch;
+}
+.v-about-lead {
+  max-width: 28rem;
+  margin: 0 0 2rem;
+  color: var(--v-soft);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+}
+.v-cards {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v-card {
+  position: sticky;
+  top: calc(7rem + var(--i) * 1.5rem);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-}
-.v-msg {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.75rem;
-  max-width: 92%;
-}
-.v-msg.is-david {
-  flex-direction: row-reverse;
-  align-self: flex-end;
-}
-.v-msg-avatar {
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
+  justify-content: flex-end;
+  min-height: 20rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--v-line);
+  border-radius: 28px;
   background: var(--v-graphite);
-  object-fit: cover;
-  object-position: 50% 22%;
+  transform-origin: 50% 0;
 }
-.v-msg.is-orballo .v-msg-avatar {
-  padding: 5px;
-  object-fit: contain;
+.v-card svg {
+  margin-bottom: auto;
+  color: var(--v-orange);
 }
-.v-msg-bubble {
-  padding: 0.9rem 1.2rem;
-  border-radius: 22px;
-  background: var(--v-graphite);
-  line-height: 1.5;
+.v-card h3 {
+  margin: 2.5rem 0 0.5rem;
+  font: 700 clamp(1.6rem, 2.8vw, 2.4rem)/1.05 var(--v-display);
+  letter-spacing: -0.04em;
 }
-.v-msg.is-orballo .v-msg-bubble {
-  border-bottom-left-radius: 6px;
-  font-weight: 500;
-}
-.v-msg.is-david .v-msg-bubble {
-  border-bottom-right-radius: 6px;
-  background: var(--v-paper);
-  color: var(--v-graphite);
-}
-.v-msg-bubble p {
+.v-card p {
+  max-width: 26rem;
   margin: 0;
+  color: var(--v-soft);
 }
-.v-msg-big {
-  font: 700 clamp(1.35rem, 2.4vw, 2rem)/1.2 var(--v-display);
-  letter-spacing: -0.03em;
-}
-.v-facts {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0;
-}
-.v-facts dt {
-  font-weight: 700;
-}
-.v-facts dd {
-  margin: 0.1rem 0 0;
-  color: #48484a;
-}
-.v-msg.is-david .v-btn {
-  margin-top: 0.9rem;
-}
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .v-about-in {
     grid-template-columns: 1fr;
   }
-  .v-about .v-h2 {
-    position: static;
+  .v-about-side,
+  .v-card {
+    position: relative;
+    top: auto;
   }
-  .v-msg {
-    max-width: 100%;
+  .v-card {
+    min-height: 0;
   }
 }
 
@@ -1373,89 +1349,12 @@ div.v-work-row .v-work-go {
   }
 }
 
-/* ---- Footer ---- */
-.v-footer {
-  overflow: hidden;
-  padding: clamp(4rem, 9vw, 7rem) 0 2rem;
-  background: var(--v-graphite);
-}
-.v-footer-word {
-  margin: 0;
-  font: 700 clamp(3.5rem, 15vw, 13rem)/0.9 var(--v-display);
-  letter-spacing: -0.06em;
-}
-.v-footer-word span[aria-hidden] {
-  display: inline-block;
-}
-.v-footer-word .is-hop {
-  animation: v-hop 0.7s var(--v-ease);
-}
-@keyframes v-hop {
-  30% {
-    transform: translateY(-0.18em) rotate(-4deg);
-  }
-  60% {
-    transform: translateY(0.03em);
-  }
-}
-.v-footer-mail {
-  display: inline-block;
-  margin-top: 1.25rem;
-  border-bottom: 2px solid transparent;
-  color: var(--v-orange) !important;
-  font: 600 clamp(1.25rem, 3vw, 2.25rem)/1.25 var(--v-text);
-  letter-spacing: -0.02em;
-  transition: border-color 0.3s;
-}
-.v-footer-mail:hover {
-  border-color: var(--v-orange);
-}
-.v-footer-cols {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 1.5rem 5rem;
-  margin-top: clamp(3rem, 7vw, 5rem);
-}
-.v-footer-cols ul {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.v-footer-cols a {
-  color: var(--v-soft);
-}
-.v-footer-cols a:hover {
-  color: var(--v-paper);
-}
-.v-footer-base {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  /* leaves room for Orballo in the bottom-right corner */
-  padding-right: clamp(0px, 8vw, 120px);
-  border-top: 1px solid var(--v-line);
-  color: var(--v-mist);
-  font-size: 0.875rem;
-}
-@media (max-width: 640px) {
-  .v-footer-cols {
-    grid-template-columns: repeat(2, max-content);
-    gap: 1.5rem 3rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .v-menu,
   .v-menu-links a,
   .v-stage-copy,
   .v-faq-a p,
-  .v-demo-page b,
-  .v-footer-word .is-hop {
+  .v-demo-page b {
     transition: none;
     animation: none;
   }

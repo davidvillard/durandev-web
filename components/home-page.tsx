@@ -3,9 +3,9 @@ import { Hero } from '@/components/home/hero'
 import { Services } from '@/components/home/services'
 import { WorkIndex } from '@/components/home/work-index'
 import { ProcessPath } from '@/components/home/process-path'
-import { AboutChat } from '@/components/home/about-chat'
+import { AboutStack } from '@/components/home/about-stack'
 import { FaqPanel } from '@/components/home/faq-panel'
-import { SiteFooter } from '@/components/home/site-footer'
+import { SiteFooter } from '@/components/closing'
 import { ToolsMarquee } from '@/components/tools-marquee'
 import { LeadFunnel } from '@/components/lead-funnel'
 import { SectionTracker } from '@/components/section-tracker'
@@ -23,7 +23,7 @@ export function HomePage() {
         <ToolsMarquee />
         <WorkIndex />
         <ProcessPath />
-        <AboutChat />
+        <AboutStack />
         <FaqPanel />
         <LeadFunnel />
         <SectionTracker />

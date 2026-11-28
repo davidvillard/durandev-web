@@ -1,16 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { PixelField } from '@/components/home/pixel-field'
 import { trackEvent } from '@/lib/track'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-// three.js loads after the page is interactive and never on the server.
-const HeroRain = dynamic(() => import('@/components/hero-rain'), { ssr: false })
+// Kinds of local business the headline speaks to, one after another.
+const BUSINESSES = ['restaurante', 'tienda', 'taller', 'clínica', 'academia', 'peluquería', 'negocio']
 
 /** Vigo's local time, ticking every minute. Rendered only on the client so it never mismatches. */
 function VigoTime() {
@@ -25,7 +25,7 @@ function VigoTime() {
   return <time>{time ?? '--:--'}</time>
 }
 
-/** The headline carries David's portrait inside it, set in a capsule between the words. */
+/** A big typographic opening over a field of pixels that answers the cursor. */
 export function Hero() {
   const root = useRef<HTMLElement>(null)
 
@@ -34,13 +34,23 @@ export function Hero() {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 })
           .from('.v-line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 })
-          .from('.v-hero-pill', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.35)
-          .from('.v-hero-pill img', { scale: 2.6, duration: 1.4 }, 0.35)
+          .from('.v-hero-for', { y: 20, autoAlpha: 0, duration: 0.9 }, 0.55)
           .from('.v-hero-foot > *', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.8)
 
-        gsap.to('.v-hero-title', {
-          yPercent: -18,
-          autoAlpha: 0.25,
+        // The business word rolls up to the next one, and its box resizes to fit it.
+        const roll = root.current!.querySelector<HTMLElement>('.v-hero-roll')!
+        const words = gsap.utils.toArray<HTMLElement>('.v-hero-roll > span')
+        gsap.set(roll, { width: words[0].offsetWidth })
+        const tl = gsap.timeline({ repeat: -1, delay: 2 })
+        words.slice(1).forEach((word, i) => {
+          tl.to(words, { yPercent: -100 * (i + 1), duration: 0.7, ease: 'power3.inOut' }, `+=${i === 0 ? 0 : 1.4}`)
+            .to(roll, { width: word.offsetWidth, duration: 0.7, ease: 'power3.inOut' }, '<')
+        })
+        tl.to({}, { duration: 2.4 })
+
+        gsap.to('.v-hero-in', {
+          yPercent: -12,
+          autoAlpha: 0.2,
           ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1 },
         })
@@ -51,32 +61,36 @@ export function Hero() {
 
   return (
     <section className="v-hero" ref={root}>
-      <HeroRain />
+      <PixelField />
       <div className="v-wrap v-hero-in">
         <h1 className="v-hero-title">
           <span className="v-line"><span>Desarrollo webs</span></span>
-          <span className="v-line">
-            <span>
-              que{' '}
-              <span className="v-hero-pill" aria-hidden="true">
-                <img src="/pic-hero-2.png" alt="" />
-              </span>{' '}
-              te traen
-            </span>
-          </span>
+          <span className="v-line"><span>que te traen</span></span>
           <span className="v-line"><span>clientes.</span></span>
         </h1>
+        <p className="v-hero-for">
+          <span className="sr-only">Para tu negocio en Vigo.</span>
+          <span aria-hidden="true">
+            Para tu{' '}
+            <span className="v-hero-roll">
+              {BUSINESSES.map((b) => (
+                <span key={b}>{b}</span>
+              ))}
+            </span>{' '}
+            en Vigo.
+          </span>
+        </p>
 
         <div className="v-hero-foot">
-          <p className="v-hero-lead">Diseño y programo webs y tiendas online para negocios de Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
           <div className="v-hero-cta">
+            <p className="v-hero-lead">Diseño y programo webs y tiendas online para negocios de Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
             <a className="v-btn" href="#contacto" data-magnetic onClick={() => trackEvent('cta_click', { origin: 'hero' })}>
               Cuéntame tu proyecto
             </a>
-            <p className="v-hero-time">
-              Escribo desde Vigo. Aquí son las <VigoTime />.
-            </p>
           </div>
+          <p className="v-hero-time">
+            Escribo desde Vigo. Aquí son las <VigoTime />.
+          </p>
         </div>
       </div>
     </section>

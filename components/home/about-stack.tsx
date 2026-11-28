@@ -1,0 +1,61 @@
+'use client'
+
+import { useRef } from 'react'
+import { Layers, MessagesSquare, Search } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import { FACTS } from '@/lib/content'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const ICONS = [Search, MessagesSquare, Layers]
+
+/**
+ * What David does, held on the left, and why work with him as cards that stack on top of each
+ * other while you scroll. On small screens the cards simply follow one another.
+ */
+export function AboutStack() {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.v-card')
+        cards.slice(0, -1).forEach((card, i) => {
+          gsap.to(card, {
+            scale: 0.92,
+            filter: 'brightness(0.45)',
+            ease: 'none',
+            scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 30%', scrub: true },
+          })
+        })
+      })
+    },
+    { scope: root },
+  )
+
+  return (
+    <section className="v-about" id="sobre-mi" ref={root}>
+      <div className="v-wrap v-about-in">
+        <div className="v-about-side">
+          <h2 className="v-h2 v-about-title">Desarrollo webs y tiendas online para negocios de Vigo.</h2>
+          <p className="v-about-lead">Resuelvo lo técnico para que tú te ocupes de vender.</p>
+          <a className="v-btn" href="#contacto" data-track="puente:sobre-mi" data-magnetic>Cuéntame tu proyecto</a>
+        </div>
+        <ul className="v-cards">
+          {FACTS.map((fact, i) => {
+            const Icon = ICONS[i]
+            return (
+              <li key={fact.title} className="v-card" style={{ '--i': i } as React.CSSProperties}>
+                <Icon size={40} strokeWidth={1.6} aria-hidden="true" />
+                <h3>{fact.title}</h3>
+                <p>{fact.text}</p>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}

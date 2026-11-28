@@ -8,6 +8,15 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.0.0-alpha.5
+
+Cambios pedidos tras revisar la alpha.4 (rama `redesign-v2`, sin publicar).
+
+- Hero sin foto ni lluvia 3D: titular grande sobre una rejilla de píxeles que se ilumina alrededor del cursor, con algunos píxeles naranjas que parpadean; debajo, "Para tu restaurante / tienda / taller… en Vigo" rotando. El botón pasa a la izquierda para que el saludo de Orballo no lo tape
+- Sobre mí: fuera la entrevista; la frase principal queda fija a la izquierda y las tres razones son tarjetas que se apilan al hacer scroll
+- Pie: vuelve el anterior, con la palabra "durandev." grande y el haz de luz; Orballo se despide señalándola
+- Se quitan three.js y React Three Fiber, que ya no se usan, y Three.js de la cinta de herramientas
+
 ## 2.0.0-alpha.4
 
 Estructura nueva en todas las secciones, con el mismo contenido (rama `redesign-v2`, sin publicar).
