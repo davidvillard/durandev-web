@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.1.0
+
+Cuatro proyectos nuevos en "Trabajos", ordenados por peso y nivel.
+
+- Orla: app a medida para una tienda de ventanas de PVC (cliente, privada). Captura del modo prueba con datos inventados
+- Llavero: gestor de contraseñas cifrado con extensión de Chrome. Captura de la pantalla de entrada
+- Tilo: presupuesto del hogar compartido (uso privado). Captura con datos de ejemplo
+- Votar Sabiendo: fichas verificadas de candidatos, con enlace a la web publicada
+- Orden: Orla, Llavero, Tilo, ¿Qué coche es?, Andén, Votar Sabiendo, La Huella de Puri y StackHub
+
 ## 2.0.1
 
 - El botón "Aceptar" del aviso de cookies se veía blanco sobre blanco; ahora es naranja con texto negro

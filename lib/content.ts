@@ -30,11 +30,16 @@ export const SERVICES: { id: ServiceDemo; option: string; title: string; text: s
 
 export type Project = { slug: string; name: string; blurb: string; stack: string[]; url: string; href?: string; label: string }
 
+// Ordered by weight: custom software for clients and complex apps first, smaller sites last.
 export const PROJECTS: Project[] = [
-  { slug: 'anden', name: 'Andén', blurb: 'Retrasos de Renfe y Cercanías en directo.', stack: ['Web app', 'Datos en directo'], url: 'andentren.es', href: 'https://andentren.es', label: 'Ver la web' },
+  { slug: 'orla', name: 'Orla', blurb: 'App a medida para una tienda de ventanas de PVC: obras, presupuestos, proveedores y medidas desde la tablet, también sin conexión.', stack: ['App a medida', 'React', 'Supabase'], url: 'Orla', label: 'App privada de cliente' },
+  { slug: 'llavero', name: 'Llavero', blurb: 'Gestor de contraseñas cifrado en el navegador, con extensión para Chrome que rellena, genera y guarda contraseñas.', stack: ['Extensión de Chrome', 'Cifrado', 'Firebase'], url: 'Llavero', label: 'Extensión de Chrome' },
+  { slug: 'tilo', name: 'Tilo', blurb: 'Presupuesto del hogar: sueldos, gastos por categoría, objetivo de ahorro e informe mensual, compartido en familia.', stack: ['App web', 'React', 'Supabase'], url: 'Tilo', label: 'App de uso privado' },
   { slug: 'quecochees', name: '¿Qué coche es?', blurb: 'Identifica un coche por foto, con ficha técnica y precio.', stack: ['Next.js', 'React'], url: 'quecochees.es', href: 'https://quecochees.es', label: 'Ver la web' },
-  { slug: 'stackhub', name: 'StackHub', blurb: 'Recursos gratis para diseño web, en un solo sitio.', stack: ['React', 'Tailwind'], url: 'stackhub.netlify.app', href: 'https://stackhub.netlify.app', label: 'Ver la web' },
+  { slug: 'anden', name: 'Andén', blurb: 'Retrasos de Renfe y Cercanías en directo.', stack: ['Web app', 'Datos en directo'], url: 'andentren.es', href: 'https://andentren.es', label: 'Ver la web' },
+  { slug: 'votar-sabiendo', name: 'Votar Sabiendo', blurb: 'Fichas verificadas de los candidatos a las elecciones generales, con la fuente de cada dato.', stack: ['Next.js', 'Datos verificados'], url: 'votar-sabiendo.vercel.app', href: 'https://votar-sabiendo.vercel.app', label: 'Ver la web' },
   { slug: 'huella-de-puri', name: 'La Huella de Puri', blurb: 'Tienda online de piezas hechas a mano.', stack: ['Tienda online', 'Artesanía'], url: 'La Huella de Puri', label: 'Proyecto de cliente' },
+  { slug: 'stackhub', name: 'StackHub', blurb: 'Recursos gratis para diseño web, en un solo sitio.', stack: ['React', 'Tailwind'], url: 'stackhub.netlify.app', href: 'https://stackhub.netlify.app', label: 'Ver la web' },
 ]
 
 export const STEPS = [
