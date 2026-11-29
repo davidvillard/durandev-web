@@ -39,7 +39,7 @@ export function AboutStack() {
     <section className="v-about" id="sobre-mi" ref={root}>
       <div className="v-wrap v-about-in">
         <div className="v-about-side">
-          <h2 className="v-h2 v-about-title">Desarrollo webs y tiendas online para negocios de Vigo.</h2>
+          <h2 className="v-h2 v-about-title">Desarrollo webs, tiendas online y aplicaciones a medida para negocios de Vigo.</h2>
           <p className="v-about-lead">Resuelvo lo técnico para que tú te ocupes de vender.</p>
           <a className="v-btn" href="#contacto" data-track="puente:sobre-mi" data-magnetic>Cuéntame tu proyecto</a>
         </div>

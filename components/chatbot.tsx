@@ -14,7 +14,7 @@ type Message = { id: number; from: 'bot' | 'user'; text: string }
 const greeting: Message = {
   id: 0,
   from: 'bot',
-  text: `Hola, soy ${NAME}, el asistente de David. Pregúntame lo que quieras sobre webs, tiendas online, SEO o mantenimiento.`,
+  text: `Hola, soy ${NAME}, el asistente de David. Pregúntame lo que quieras sobre webs, tiendas online, aplicaciones a medida, SEO o mantenimiento.`,
 }
 
 export function Chatbot() {

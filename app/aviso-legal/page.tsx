@@ -17,7 +17,7 @@ export default function Page() {
         <li>NIF: {LEGAL.nif}</li>
         <li>Domicilio: {LEGAL.domicilio}</li>
         <li>Correo electrónico: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></li>
-        <li>Actividad: desarrollo de páginas web, tiendas online, SEO y mantenimiento web.</li>
+        <li>Actividad: desarrollo de páginas web, tiendas online, aplicaciones a medida, SEO y mantenimiento web.</li>
       </ul>
 
       <h2>Condiciones de uso</h2>

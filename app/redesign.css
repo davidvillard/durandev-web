@@ -681,6 +681,64 @@ html.v-locked {
 .d-results li[data-you="true"] strong {
   color: var(--v-paper);
 }
+.v-demo-app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+.d-app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.d-app-head span {
+  display: grid;
+  place-items: center;
+  min-width: 1.8em;
+  height: 1.8em;
+  border-radius: 999px;
+  background: var(--v-graphite-2);
+  font-weight: 600;
+}
+.v-demo-app ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v-demo-app li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  background: var(--v-graphite-2);
+}
+.v-demo-app li b {
+  font-weight: 600;
+}
+.v-demo-app li span {
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--v-line);
+  border-radius: 999px;
+  color: var(--v-mist);
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: d-pop 0.35s var(--v-ease);
+}
+.v-demo-app li span[data-stage="1"] {
+  border-color: var(--v-soft);
+  color: var(--v-paper);
+}
+.v-demo-app li span[data-stage="2"] {
+  border-color: transparent;
+  background: var(--v-orange);
+  color: #000;
+}
 .v-demo-care {
   display: grid;
   place-items: center;

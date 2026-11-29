@@ -25,8 +25,8 @@ export const TOPICS: Topic[] = [
     id: 'servicios',
     question: '¿Qué servicios ofreces?',
     keywords: ['servicio', 'ofreces', 'que haces', 'a que te dedicas', 'que ofreces', 'trabajas con'],
-    answer: 'David hace páginas web, tiendas online, SEO y mantenimiento web. Nada más: se centra en eso para hacerlo bien.',
-    more: 'Si me dices qué necesitas (una web nueva, vender online, salir en Google o cuidar la que ya tienes), te cuento cómo lo haría.',
+    answer: 'David hace páginas web, tiendas online, aplicaciones a medida, SEO y mantenimiento web. Se centra en eso para hacerlo bien.',
+    more: 'Si me dices qué necesitas (una web nueva, vender online, una aplicación para tu negocio, salir en Google o cuidar la web que ya tienes), te cuento cómo lo haría.',
     chip: true,
   },
   {
@@ -36,6 +36,15 @@ export const TOPICS: Topic[] = [
     answer: 'Sí, es lo principal. David diseña y programa webs rápidas, claras y pensadas para que te traigan clientes.',
     lead: '¡Genial! Una web{asunto} es justo lo que hace David. Cuéntale a qué se dedica tu negocio y qué quieres conseguir, y te prepara una propuesta.',
     more: 'Sus webs cargan rápido, se ven bien en el móvil y salen preparadas para que Google las encuentre. Para decirte cómo sería la tuya necesita saber a qué se dedica tu negocio.',
+  },
+  {
+    id: 'apps',
+    question: '¿Haces aplicaciones a medida?',
+    keywords: ['aplicacion a medida', 'aplicaciones a medida', 'aplicacion', 'aplicaciones', 'app', 'apps', 'software', 'programa a medida', 'gestion', 'crm', 'erp', 'herramienta', 'extension', 'intranet', 'panel', 'tablet'],
+    answer: 'Sí. David programa aplicaciones a medida para el día a día de un negocio: clientes, presupuestos, citas o trabajo desde la tablet, también sin conexión.',
+    lead: '¡Genial! Una aplicación{asunto} hecha a medida es justo lo que hace David. Cuéntale qué quieres organizar con ella y quién la va a usar, y te prepara una propuesta.',
+    more: 'Puede ser una app para el ordenador de la oficina, para la tablet o para el móvil, con los datos guardados de forma segura. Un ejemplo es Orla, en la sección «Trabajos». Para concretar, David necesita saber qué trabajo quieres resolver.',
+    chip: true,
   },
   {
     id: 'precio',
@@ -136,21 +145,21 @@ export const TOPICS: Topic[] = [
     id: 'david',
     question: '¿Quién es David?',
     keywords: ['quien eres', 'quien es david', 'david', 'experiencia', 'sobre ti', 'portfolio', 'ejemplos', 'trabajos anteriores'],
-    answer: 'David es desarrollador web freelance en Vigo. Puedes ver algunos de sus trabajos más abajo, en la sección «Trabajos».',
+    answer: 'David es desarrollador web y de software en Vigo. Puedes ver algunos de sus trabajos más abajo, en la sección «Trabajos».',
     more: 'Trabaja directamente contigo, sin intermediarios. En la sección «Sobre mí» de la web puedes conocerlo mejor.',
   },
   {
     id: 'fuera-de-ambito',
     question: '',
-    keywords: ['app', 'apps', 'aplicacion', 'logo', 'automatizar', 'automatizacion', 'whatsapp', 'redes sociales', 'marketing', 'fotos', 'video'],
-    answer: 'Eso no lo hace David: se centra en webs, tiendas online, SEO y mantenimiento. Si es otra cosa, cuéntaselo en el formulario y te dirá si puede ayudarte.',
+    keywords: ['logo', 'automatizar', 'automatizacion', 'whatsapp', 'redes sociales', 'marketing', 'fotos', 'video'],
+    answer: 'Eso no lo hace David: se centra en webs, tiendas online, aplicaciones a medida, SEO y mantenimiento. Si es otra cosa, cuéntaselo en el formulario y te dirá si puede ayudarte.',
   },
 ]
 
 const FALLBACK = 'Eso no lo tengo claro. Prueba a preguntarlo de otra forma, elige una de las preguntas de abajo o cuéntaselo a David en el formulario y te contesta en menos de 24 horas.'
 const NUDGE = 'Para afinar más, lo mejor es que David lo vea contigo: cuéntale tu proyecto en el formulario y te contesta en menos de 24 horas.'
-const GREETING = '¡Hola! Pregúntame lo que quieras sobre webs, tiendas online, SEO o mantenimiento.'
-const SMALLTALK = '¡Muy bien, gracias! ¿En qué te puedo ayudar? Te cuento de webs, tiendas online, SEO o mantenimiento.'
+const GREETING = '¡Hola! Pregúntame lo que quieras sobre webs, tiendas online, aplicaciones a medida, SEO o mantenimiento.'
+const SMALLTALK = '¡Muy bien, gracias! ¿En qué te puedo ayudar? Te cuento de webs, tiendas online, aplicaciones a medida, SEO o mantenimiento.'
 const THANKS = '¡De nada! Si quieres seguir, cuéntale tu proyecto a David en el formulario y te contesta en menos de 24 horas.'
 const OK = 'Perfecto. ¿Quieres saber algo más o prefieres contarle tu proyecto a David?'
 
@@ -214,8 +223,11 @@ const has = (text: string, words: string[], phrases: string[]) =>
 
 /** "una tienda online de bicis" -> " de bicis" */
 function subject(input: string) {
-  const m = input.match(/\b(?:tienda|web|p[aá]gina)(?: online| web)? (de|para) ([\p{L}\d ]{2,30}?)(?=[.,;:!?¿¡]|$| y | que | con | porque )/iu)
-  return m ? ` ${m[1].toLowerCase()} ${m[2].trim().toLowerCase()}` : ''
+  const m = input.match(/\b(?:tienda|web|p[aá]gina|aplicaci[oó]n|app)(?: online| web| a medida)? (de|para) ([\p{L}\d ]{2,30}?)(?=[.,;:!?¿¡]|$| y | que | con | porque )/iu)
+  if (!m) return ''
+  // The visitor says "mi taller"; the reply speaks to them: "tu taller".
+  const what = m[2].trim().toLowerCase().replace(/(^|\s)mi(?=\s|$)/g, '$1tu').replace(/(^|\s)mis(?=\s|$)/g, '$1tus')
+  return ` ${m[1].toLowerCase()} ${what}`
 }
 
 /** Segunda respuesta sobre el mismo tema; a la tercera, remite al formulario. */

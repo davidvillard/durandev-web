@@ -20,7 +20,7 @@ export function SiteFooter() {
         { label: 'Email', href: 'mailto:davidvillarduran@icloud.com', icon: mailIcon },
       ]}
       credits={[
-        { lead: 'Desarrollador web freelance en ', label: 'Vigo y Galicia' },
+        { lead: 'Desarrollador web y de software en ', label: 'Vigo y Galicia' },
         { label: 'davidvillarduran@icloud.com', href: 'mailto:davidvillarduran@icloud.com' },
       ]}
       columns={[

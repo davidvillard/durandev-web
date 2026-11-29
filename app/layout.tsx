@@ -23,14 +23,14 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Desarrollador web freelance en Vigo | durandev',
+    default: 'Desarrollador web y de software en Vigo | durandev',
     template: '%s | durandev',
   },
-  description: 'Desarrollo web, tiendas online y SEO local para negocios de Vigo y Galicia. Trato directo, tecnología moderna y resultados medibles.',
+  description: 'Webs, tiendas online, aplicaciones a medida y SEO local para negocios de Vigo y Galicia. Trato directo, tecnología moderna y resultados medibles.',
   generator: 'Next.js',
-  keywords: ['desarrollador web Vigo', 'diseño web Vigo', 'SEO local Vigo', 'tiendas online Vigo'],
+  keywords: ['desarrollador web Vigo', 'desarrollador de software Vigo', 'aplicaciones a medida Vigo', 'diseño web Vigo', 'SEO local Vigo', 'tiendas online Vigo'],
   openGraph: {
-    title: 'Desarrollador web freelance en Vigo | durandev',
+    title: 'Desarrollador web y de software en Vigo | durandev',
     description: 'Webs y soluciones digitales para negocios de Vigo y Galicia.',
     locale: 'es_ES',
     type: 'website',

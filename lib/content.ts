@@ -18,12 +18,13 @@ export const NAV = [
   { label: 'Contacto', href: '#contacto' },
 ]
 
-export type ServiceDemo = 'web' | 'tienda' | 'seo' | 'mantenimiento'
+export type ServiceDemo = 'web' | 'tienda' | 'app' | 'seo' | 'mantenimiento'
 
 /** `option` is the answer it pre-selects in the contact funnel. */
 export const SERVICES: { id: ServiceDemo; option: string; title: string; text: string; tag: string }[] = [
   { id: 'web', option: 'Una web nueva', title: 'Diseño y desarrollo web', text: 'Diseño y programo webs rápidas y claras que convierten visitas en contactos.', tag: 'Next.js y React' },
   { id: 'tienda', option: 'Una tienda online', title: 'Tiendas online', text: 'Monto tu tienda online con WooCommerce, lista para vender y crecer contigo.', tag: 'WooCommerce' },
+  { id: 'app', option: 'Una aplicación a medida', title: 'Aplicaciones a medida', text: 'Programo aplicaciones para el día a día de tu negocio: clientes, presupuestos, citas o trabajo desde la tablet, también sin conexión.', tag: 'Software a medida' },
   { id: 'seo', option: 'Salir en Google', title: 'SEO local', text: 'Optimizo tu web para que te encuentren en Vigo cuando te buscan.', tag: 'SEO técnico' },
   { id: 'mantenimiento', option: 'Mantenimiento web', title: 'Mantenimiento web', text: 'Mantengo tu web al día y resuelvo los cambios que necesites, sin sustos.', tag: 'Soporte' },
 ]
@@ -56,7 +57,7 @@ export const FACTS = [
 ]
 
 export const FAQS: [string, string][] = [
-  ['¿Qué servicios ofreces?', 'Hago páginas web, tiendas online, SEO y mantenimiento web. Nada más: me centro en eso para hacerlo bien.'],
+  ['¿Qué servicios ofreces?', 'Hago páginas web, tiendas online, aplicaciones a medida, SEO y mantenimiento web. Me centro en eso para hacerlo bien.'],
   ['¿Trabajas con negocios fuera de Vigo?', 'Sí. Trabajo en toda Galicia y en remoto para cualquier punto de España.'],
   ['¿WordPress o Next.js?', 'Depende de tu objetivo. Elijo la tecnología que encaje con tu equipo, tu presupuesto y lo que necesites editar tú.'],
   ['¿Haces SEO?', 'Sí: cuido la estructura, el rendimiento, el SEO técnico y las bases locales. El alcance exacto lo defino contigo en la propuesta.'],

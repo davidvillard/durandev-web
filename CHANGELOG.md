@@ -8,6 +8,15 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.2.0
+
+David se presenta también como desarrollador de software.
+
+- Servicio nuevo, "Aplicaciones a medida", con su mini demo: tres obras de Vigo (Coia, Teis, Bouzas) pasan de "Por medir" a "Aceptada"
+- El formulario de contacto añade la opción "Una aplicación a medida"
+- El chat responde sobre aplicaciones a medida (apps, programas de gestión, extensiones…) y ya no las trata como algo que no se hace; cuando alguien dice "mi taller" responde "tu taller"
+- Textos, título de la página, datos para Google, pie, aviso legal y README hablan de "desarrollador web y de software" e incluyen las aplicaciones a medida
+
 ## 2.1.0
 
 Cuatro proyectos nuevos en "Trabajos", ordenados por peso y nivel.

@@ -83,7 +83,7 @@ export function Hero() {
 
         <div className="v-hero-foot">
           <div className="v-hero-cta">
-            <p className="v-hero-lead">Diseño y programo webs y tiendas online para negocios de Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
+            <p className="v-hero-lead">Diseño y programo webs, tiendas online y aplicaciones a medida para negocios de Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
             <a className="v-btn" href="#contacto" data-magnetic onClick={() => trackEvent('cta_click', { origin: 'hero' })}>
               Cuéntame tu proyecto
             </a>

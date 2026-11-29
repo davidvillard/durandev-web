@@ -77,6 +77,33 @@ function SeoDemo() {
   )
 }
 
+const JOBS = ['Obra en Coia', 'Reforma en Teis', 'Cliente de Bouzas']
+const STAGES = ['Por medir', 'Presupuesto', 'Aceptada']
+
+function AppDemo() {
+  // Each job moves through the stages one after another, like a real day in the app.
+  const step = useCount(JOBS.length * (STAGES.length - 1), 550)
+  return (
+    <div className="v-demo v-demo-app">
+      <div className="d-app-head">
+        <strong>Obras de hoy</strong>
+        <span>{JOBS.length}</span>
+      </div>
+      <ul>
+        {JOBS.map((job, i) => {
+          const stage = Math.min(STAGES.length - 1, Math.max(0, step - i * (STAGES.length - 1)))
+          return (
+            <li key={job}>
+              <b>{job}</b>
+              <span key={stage} data-stage={stage}>{STAGES[stage]}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
 const CHECKS = ['Web al día', 'Cambios que necesites', 'Sin sustos']
 
 function CareDemo() {
@@ -95,7 +122,7 @@ function CareDemo() {
   )
 }
 
-const DEMOS: Record<ServiceDemo, () => React.JSX.Element> = { web: WebDemo, tienda: ShopDemo, seo: SeoDemo, mantenimiento: CareDemo }
+const DEMOS: Record<ServiceDemo, () => React.JSX.Element> = { web: WebDemo, tienda: ShopDemo, app: AppDemo, seo: SeoDemo, mantenimiento: CareDemo }
 
 /**
  * Service names on the left, a stage with a small working demo of the chosen one on the right.
