@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
 import { SITE_URL } from '@/lib/site'
+
+// Nodemailer needs Node, not the edge runtime.
+export const runtime = 'nodejs'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -58,22 +62,32 @@ export async function POST(req: Request) {
   const lines = pairs.map(([key, value]) => `${key}: ${value}`)
   const text = `Nuevo contacto desde la web\n\nNombre: ${name}\nEmail: ${email}\n${lines.join('\n')}`
 
-  const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.LEAD_TO_EMAIL
-  if (apiKey && to) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: process.env.LEAD_FROM_EMAIL ?? 'onboarding@resend.dev',
+  // Sent through David's own mailbox over SMTP (iCloud by default). The sender has to be that
+  // mailbox; replying goes straight to the visitor.
+  const user = process.env.SMTP_USER
+  const pass = process.env.SMTP_PASS
+  const to = process.env.LEAD_TO_EMAIL || user
+  if (user && pass && to) {
+    const port = Number(process.env.SMTP_PORT || 587)
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.mail.me.com',
+      port,
+      secure: port === 465,
+      auth: { user, pass },
+    })
+    try {
+      await transporter.sendMail({
+        from: { name: 'durandev', address: process.env.LEAD_FROM_EMAIL || user },
         to,
-        reply_to: email,
-        subject: 'Nuevo contacto desde la web',
+        replyTo: { name, address: email },
+        subject: `Nuevo contacto desde la web: ${name}`,
         text,
         html: leadHtml(name, email, pairs),
-      }),
-    })
-    if (!res.ok) return NextResponse.json({ error: 'send_failed' }, { status: 502 })
+      })
+    } catch (error) {
+      console.error('[lead] no se pudo enviar', error instanceof Error ? error.message : error)
+      return NextResponse.json({ error: 'send_failed' }, { status: 502 })
+    }
   } else if (process.env.NODE_ENV === 'production') {
     // Never accept leads we can't deliver.
     return NextResponse.json({ error: 'not_configured' }, { status: 503 })

@@ -1,21 +1,21 @@
 # Pendiente
 
-## Resend (envío de avisos del formulario) — sin configurar
+## Correo del formulario (Nodemailer + iCloud): falta la contraseña de app
 
-Mientras se use el remitente de pruebas `onboarding@resend.dev`, Resend solo entrega al correo con el que se creó la cuenta. El destino es `davidvillarduran@icloud.com`.
+El formulario envía los avisos desde `davidvillarduran@icloud.com` a `davidvillarduran@icloud.com` con Nodemailer por SMTP. Falta la contraseña de app de iCloud; hasta ponerla, el formulario de producción responde con error en vez de aceptar contactos que no llegarían.
 
-- Crear la cuenta de Resend con `davidvillarduran@icloud.com` (o verificar un dominio propio para poder enviar a cualquier correo).
-- Generar una API key nueva (la de `.env.local` se compartió por chat: no usarla en producción).
-- Añadir en Vercel → Settings → Environment Variables:
-  - `RESEND_API_KEY`
+- Crear una contraseña de app: appleid.apple.com > Inicio de sesión y seguridad > Contraseñas de app (hace falta tener activada la verificación en dos pasos).
+- Ponerla en `.env.local` como `SMTP_PASS` para probar en local.
+- Añadir en Vercel > Settings > Environment Variables y volver a desplegar:
+  - `SMTP_USER=davidvillarduran@icloud.com`
+  - `SMTP_PASS=` la contraseña de app
   - `LEAD_TO_EMAIL=davidvillarduran@icloud.com`
-  - `LEAD_FROM_EMAIL=onboarding@resend.dev` (o el remitente del dominio verificado)
   - `NEXT_PUBLIC_SITE_URL=https://durandev.vercel.app`
+  - Borrar `RESEND_API_KEY` y `LEAD_FROM_EMAIL=onboarding@resend.dev` si se llegaron a crear.
 - Probar el formulario en producción y mirar la carpeta de spam.
 
 ## Publicación
 
-- Comprobar en Vercel → Deployments por qué `durandev.vercel.app` daba 404 (despliegue fallido, framework o dominio).
 - Search Console: verificar el sitio y enviar `sitemap.xml`; probar también Bing Webmaster Tools.
 - Comprobar que el Instagram `durandev_` existe y que el apellido de los textos legales es el correcto.
 - Dominio propio (por ejemplo `durandev.es`) y apuntarlo a Vercel.

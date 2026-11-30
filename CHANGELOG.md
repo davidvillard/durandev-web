@@ -8,6 +8,15 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.3.0
+
+El formulario de contacto envía los avisos con Nodemailer por SMTP, desde y hacia `davidvillarduran@icloud.com`, en lugar de Resend.
+
+- Variables nuevas: `SMTP_HOST` (por defecto `smtp.mail.me.com`), `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASS` (contraseña de app de iCloud) y `LEAD_TO_EMAIL`; desaparece `RESEND_API_KEY`
+- El asunto lleva el nombre del contacto y "Responder" va directo a su correo
+- Si falta la configuración, producción sigue rechazando el contacto (503) en vez de aceptar algo que no llegaría; si el servidor de correo falla, responde 502 y lo deja en el registro
+- Política de privacidad, README y TODO actualizados (Apple/iCloud en lugar de Resend)
+
 ## 2.2.0
 
 David se presenta también como desarrollador de software.
