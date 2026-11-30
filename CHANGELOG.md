@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.4.0
+
+El formulario de contacto pasa a Web3Forms y sustituye a la 2.3.0 (Nodemailer), que no llegó a publicarse.
+
+- El navegador envía el contacto a Web3Forms, que lo reenvía a `davidvillarduran@icloud.com`; asunto con el nombre del contacto y "Responder" directo a su correo
+- Sin contraseñas guardadas: solo `NEXT_PUBLIC_WEB3FORMS_KEY`, que es pública por diseño
+- Se quitan la ruta `/api/lead`, Nodemailer y las variables SMTP; el campo trampa contra bots sigue en el formulario
+- Sin clave, en local se puede recorrer el formulario (el contacto sale en la consola) y en producción se muestra un error en vez de fingir el envío
+- Política de privacidad, README y TODO actualizados (Web3Forms como destinatario de los datos)
+
 ## 2.3.0
 
 El formulario de contacto envía los avisos con Nodemailer por SMTP, desde y hacia `davidvillarduran@icloud.com`, en lugar de Resend.

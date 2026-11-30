@@ -7,6 +7,7 @@ import { ArrowLeft } from 'lucide-react'
 import { trackEvent } from '@/lib/track'
 import { LEAD_EVENT } from '@/lib/funnel'
 import { mascotSay } from '@/lib/mascot'
+import { sendLead } from '@/lib/send-lead'
 
 const questions = [
   { key: 'necesidad', label: 'Qué necesitas', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Una aplicación a medida', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
@@ -66,12 +67,8 @@ export function LeadFunnel() {
     if (status === 'sending') return
     setStatus('sending')
     try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, consent, website, answers }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
+      // Honeypot: real people never fill the hidden field, so bots get a fake success.
+      if (!website) await sendLead({ name: name.trim(), email: email.trim(), answers })
       trackEvent('cta_submit', { ok: true })
       setStatus('sent')
       mascotSay('¡Recibido! David te escribe en menos de 24 horas.')

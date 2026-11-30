@@ -1,18 +1,14 @@
 # Pendiente
 
-## Correo del formulario (Nodemailer + iCloud): falta la contraseña de app
+## Formulario de contacto (Web3Forms): falta la clave
 
-El formulario envía los avisos desde `davidvillarduran@icloud.com` a `davidvillarduran@icloud.com` con Nodemailer por SMTP. Falta la contraseña de app de iCloud; hasta ponerla, el formulario de producción responde con error en vez de aceptar contactos que no llegarían.
+El formulario envía los contactos a Web3Forms, que los reenvía a `davidvillarduran@icloud.com`. Falta la clave; hasta ponerla, el formulario de producción muestra un error en vez de fingir que envía.
 
-- Crear una contraseña de app: appleid.apple.com > Inicio de sesión y seguridad > Contraseñas de app (hace falta tener activada la verificación en dos pasos).
-- Ponerla en `.env.local` como `SMTP_PASS` para probar en local.
-- Añadir en Vercel > Settings > Environment Variables y volver a desplegar:
-  - `SMTP_USER=davidvillarduran@icloud.com`
-  - `SMTP_PASS=` la contraseña de app
-  - `LEAD_TO_EMAIL=davidvillarduran@icloud.com`
-  - `NEXT_PUBLIC_SITE_URL=https://durandev.vercel.app`
-  - Borrar `RESEND_API_KEY` y `LEAD_FROM_EMAIL=onboarding@resend.dev` si se llegaron a crear.
-- Probar el formulario en producción y mirar la carpeta de spam.
+- Pedir la clave gratis en https://web3forms.com con `davidvillarduran@icloud.com` (llega por correo).
+- Ponerla en `.env.local` como `NEXT_PUBLIC_WEB3FORMS_KEY` para probar en local.
+- Añadirla en Vercel > Settings > Environment Variables como `NEXT_PUBLIC_WEB3FORMS_KEY` y volver a desplegar: al empezar por `NEXT_PUBLIC_` se mete en la web al compilar, así que sin desplegar de nuevo no se aplica.
+- Borrar en Vercel las variables que ya no se usan, si se llegaron a crear: `RESEND_API_KEY`, `SMTP_*`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`.
+- Enviar un contacto de prueba en producción y mirar la carpeta de spam.
 
 ## Publicación
 

@@ -31,7 +31,7 @@ export default function Page() {
       <h2>Destinatarios</h2>
       <p>Para prestar el servicio utilizo proveedores que tratan datos en mi nombre:</p>
       <ul>
-        <li>Apple (iCloud Mail), el servicio de correo con el que me llegan los mensajes del formulario.</li>
+        <li>Web3Forms, que recibe los mensajes del formulario y me los reenvía por correo electrónico.</li>
         <li>Vercel, que aloja la web y ofrece estadísticas de uso sin cookies.</li>
         <li>Google (Analytics 4), para estadísticas de uso, solo si aceptas las cookies de estadísticas.</li>
       </ul>
