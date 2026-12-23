@@ -91,9 +91,9 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'ubicacion',
-    question: '¿Trabajas fuera de Vigo?',
-    keywords: ['fuera de vigo', 'galicia', 'espana', 'remoto', 'otra ciudad', 'madrid', 'barcelona', 'pontevedra', 'coruna', 'ourense', 'lugo', 'donde trabajas'],
-    answer: 'Sí. David trabaja en toda Galicia y en remoto para cualquier punto de España.',
+    question: '¿Trabajas fuera de Cangas?',
+    keywords: ['fuera de cangas', 'cangas', 'morrazo', 'vigo', 'galicia', 'espana', 'remoto', 'otra ciudad', 'madrid', 'barcelona', 'pontevedra', 'coruna', 'ourense', 'lugo', 'donde trabajas'],
+    answer: 'Sí. David está en Cangas y trabaja con negocios de Vigo, de toda Galicia y en remoto para cualquier punto de España.',
     more: 'Todo se puede llevar a distancia: reuniones por videollamada y seguimiento online.',
     chip: true,
   },
@@ -145,7 +145,7 @@ export const TOPICS: Topic[] = [
     id: 'david',
     question: '¿Quién es David?',
     keywords: ['quien eres', 'quien es david', 'david', 'experiencia', 'sobre ti', 'portfolio', 'ejemplos', 'trabajos anteriores'],
-    answer: 'David es desarrollador web y de software en Vigo. Puedes ver algunos de sus trabajos más abajo, en la sección «Trabajos».',
+    answer: 'David es desarrollador web y de software en Cangas. Puedes ver algunos de sus trabajos más abajo, en la sección «Trabajos».',
     more: 'Trabaja directamente contigo, sin intermediarios. En la sección «Sobre mí» de la web puedes conocerlo mejor.',
   },
   {

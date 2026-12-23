@@ -445,7 +445,7 @@ html.v-locked {
     min-height: 0;
   }
   .v-services-in {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .v-intro {
     margin-bottom: 1.5rem;

@@ -64,7 +64,7 @@ function SeoDemo() {
   }, [reduce])
   return (
     <div className="v-demo v-demo-seo">
-      <div className="d-search">diseño web vigo</div>
+      <div className="d-search">diseño web cangas</div>
       <ul className="d-results">
         {order.map((i) => (
           <motion.li key={i} layout transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} data-you={i === 3}>
@@ -77,7 +77,7 @@ function SeoDemo() {
   )
 }
 
-const JOBS = ['Obra en Coia', 'Reforma en Teis', 'Cliente de Bouzas']
+const JOBS = ['Obra en Coiro', 'Reforma en Darbo', 'Cliente de Aldán']
 const STAGES = ['Por medir', 'Presupuesto', 'Aceptada']
 
 function AppDemo() {

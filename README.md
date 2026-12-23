@@ -1,6 +1,6 @@
 # durandev
 
-**[durandev.vercel.app](https://durandev.vercel.app)** · Web de durandev, mi marca de desarrollo web y de software en Vigo: páginas web, tiendas online, aplicaciones a medida, SEO y mantenimiento para negocios de Vigo y Galicia.
+**[durandev.vercel.app](https://durandev.vercel.app)** · Web de durandev, mi marca de desarrollo web y de software en Cangas: páginas web, tiendas online, aplicaciones a medida, SEO y mantenimiento para negocios de Cangas, Vigo y Galicia.
 
 ## Qué incluye
 

@@ -9,9 +9,10 @@ export default function Page() {
       <h2>Qué cookies usa esta web</h2>
       <p>
         No instalo cookies publicitarias ni de perfilado. La única cookie opcional es la de estadísticas de Google
-        Analytics 4 (por ejemplo, <code>_ga</code>), que mide las visitas de forma agregada. Solo se activa si pulsas
-        «Aceptar» en el aviso; si pulsas «Rechazar» o no eliges, no se guarda ninguna cookie de Analytics. Puedes cambiar
-        tu elección borrando los datos del sitio en tu navegador y volviendo a entrar.
+        Analytics 4 (por ejemplo, <code>_ga</code>), que mide las visitas de forma agregada. Solo se activa si la
+        aceptas en el aviso; si la rechazas o no eliges, no se guarda ninguna cookie de Analytics. Puedes cambiar tu
+        elección cuando quieras con el botón «Cookies», abajo a la izquierda; si la retiras, se borran las cookies de
+        Analytics que hubiera.
       </p>
 
       <h2>Qué sí se utiliza</h2>

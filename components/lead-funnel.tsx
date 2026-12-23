@@ -12,7 +12,7 @@ import { sendLead } from '@/lib/send-lead'
 const questions = [
   { key: 'necesidad', label: 'Qué necesitas', title: '¿Qué necesitas?', options: ['Una web nueva', 'Una tienda online', 'Una aplicación a medida', 'Salir en Google', 'Mantenimiento web', 'Aún no lo sé'] },
   { key: 'plazo', label: 'Para cuándo', title: '¿Para cuándo lo quieres?', options: ['Lo antes posible', 'En 1–3 meses', 'Solo estoy mirando'] },
-  { key: 'zona', label: 'Dónde está tu negocio', title: '¿Dónde está tu negocio?', options: ['En Vigo', 'En Galicia', 'Fuera de Galicia'] },
+  { key: 'zona', label: 'Dónde está tu negocio', title: '¿Dónde está tu negocio?', options: ['En Cangas', 'En Vigo', 'En otra parte de Galicia', 'Fuera de Galicia'] },
 ] as const
 
 const EMAIL_STEP = questions.length

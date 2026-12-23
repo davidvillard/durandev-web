@@ -1,14 +1,12 @@
 # Pendiente
 
-## Formulario de contacto (Web3Forms): falta la clave
+## Formulario de contacto (Web3Forms): falta probarlo
 
-El formulario envía los contactos a Web3Forms, que los reenvía a `davidvillarduran@icloud.com`. Falta la clave; hasta ponerla, el formulario de producción muestra un error en vez de fingir que envía.
+El formulario envía los contactos a Web3Forms, que los reenvía al correo con el que se pidió la clave. La clave ya está puesta en producción (comprobado el 24 de diciembre de 2026).
 
-- Pedir la clave gratis en https://web3forms.com con `davidvillarduran@icloud.com` (llega por correo).
-- Ponerla en `.env.local` como `NEXT_PUBLIC_WEB3FORMS_KEY` para probar en local.
-- Añadirla en Vercel > Settings > Environment Variables como `NEXT_PUBLIC_WEB3FORMS_KEY` y volver a desplegar: al empezar por `NEXT_PUBLIC_` se mete en la web al compilar, así que sin desplegar de nuevo no se aplica.
+- Enviar un contacto de prueba en producción y comprobar que llega a `davidvillarduran@icloud.com`; mirar también la carpeta de spam.
+- Para probar envíos en local, poner la misma clave en `.env.local` como `NEXT_PUBLIC_WEB3FORMS_KEY`. Sin ella, el contacto solo sale en la consola.
 - Borrar en Vercel las variables que ya no se usan, si se llegaron a crear: `RESEND_API_KEY`, `SMTP_*`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`.
-- Enviar un contacto de prueba en producción y mirar la carpeta de spam.
 
 ## Más adelante: pasar el formulario a Nodemailer
 

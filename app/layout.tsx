@@ -23,15 +23,15 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Desarrollador web y de software en Vigo | durandev',
+    default: 'Desarrollador web y de software en Cangas | durandev',
     template: '%s | durandev',
   },
-  description: 'Webs, tiendas online, aplicaciones a medida y SEO local para negocios de Vigo y Galicia. Trato directo, tecnología moderna y resultados medibles.',
+  description: 'Webs, tiendas online, aplicaciones a medida y SEO local para negocios de Cangas do Morrazo, Vigo y Galicia. Trato directo, tecnología moderna y resultados medibles.',
   generator: 'Next.js',
-  keywords: ['desarrollador web Vigo', 'desarrollador de software Vigo', 'aplicaciones a medida Vigo', 'diseño web Vigo', 'SEO local Vigo', 'tiendas online Vigo'],
+  keywords: ['desarrollador web Cangas', 'diseño web Cangas do Morrazo', 'desarrollador de software Cangas', 'aplicaciones a medida Cangas', 'SEO local Cangas', 'tiendas online Cangas', 'desarrollador web Vigo', 'diseño web Vigo'],
   openGraph: {
-    title: 'Desarrollador web y de software en Vigo | durandev',
-    description: 'Webs y soluciones digitales para negocios de Vigo y Galicia.',
+    title: 'Desarrollador web y de software en Cangas | durandev',
+    description: 'Webs y soluciones digitales para negocios de Cangas, Vigo y Galicia.',
     locale: 'es_ES',
     type: 'website',
   },

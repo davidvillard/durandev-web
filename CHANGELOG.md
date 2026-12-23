@@ -8,6 +8,17 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.5.0
+
+Cangas pasa a ser la zona principal y las cookies se pueden configurar y cambiar en cualquier momento.
+
+- Título, descripción, datos para Google, portada, "Sobre mí", preguntas, pie, chat y README hablan de Cangas; Vigo y Galicia quedan como zona ampliada
+- El formulario pregunta por "En Cangas", "En Vigo", "En otra parte de Galicia" o "Fuera de Galicia", y las mini demos usan Cangas, Coiro, Darbo y Aldán
+- El aviso de cookies añade "Configurar", con un interruptor para las estadísticas (apagado por defecto)
+- Después de elegir queda una pestaña "Cookies" abajo a la izquierda, que dice qué hay activado y permite cambiarlo; al retirar el permiso se borran las cookies de Analytics
+- Arreglado en móvil: las pestañas de servicios ensanchaban la página y sacaban de la pantalla el botón de menú, a Polbo y el aviso de cookies
+- Política de cookies actualizada
+
 ## 2.4.0
 
 El formulario de contacto pasa a Web3Forms y sustituye a la 2.3.0 (Nodemailer), que no llegó a publicarse.

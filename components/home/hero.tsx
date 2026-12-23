@@ -12,8 +12,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 // Kinds of local business the headline speaks to, one after another.
 const BUSINESSES = ['restaurante', 'tienda', 'taller', 'clínica', 'academia', 'peluquería', 'negocio']
 
-/** Vigo's local time, ticking every minute. Rendered only on the client so it never mismatches. */
-function VigoTime() {
+/** Local time in Cangas, ticking every minute. Rendered only on the client so it never mismatches. */
+function LocalTime() {
   const [time, setTime] = useState<string | null>(null)
   useEffect(() => {
     const format = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })
@@ -69,7 +69,7 @@ export function Hero() {
           <span className="v-line"><span>clientes.</span></span>
         </h1>
         <p className="v-hero-for">
-          <span className="sr-only">Para tu negocio en Vigo.</span>
+          <span className="sr-only">Para tu negocio en Cangas.</span>
           <span aria-hidden="true">
             Para tu{' '}
             <span className="v-hero-roll">
@@ -77,19 +77,19 @@ export function Hero() {
                 <span key={b}>{b}</span>
               ))}
             </span>{' '}
-            en Vigo.
+            en Cangas.
           </span>
         </p>
 
         <div className="v-hero-foot">
           <div className="v-hero-cta">
-            <p className="v-hero-lead">Diseño y programo webs, tiendas online y aplicaciones a medida para negocios de Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
+            <p className="v-hero-lead">Diseño y programo webs, tiendas online y aplicaciones a medida para negocios de Cangas, Vigo y Galicia. Rápidas, claras y hechas para vender.</p>
             <a className="v-btn" href="#contacto" data-magnetic onClick={() => trackEvent('cta_click', { origin: 'hero' })}>
               Cuéntame tu proyecto
             </a>
           </div>
           <p className="v-hero-time">
-            Escribo desde Vigo. Aquí son las <VigoTime />.
+            Escribo desde Cangas. Aquí son las <LocalTime />.
           </p>
         </div>
       </div>

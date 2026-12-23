@@ -25,7 +25,7 @@ export function SiteHeader() {
     document.documentElement.classList.add('v-locked')
     smoothScroll.lenis?.stop()
     // Everything behind the menu goes inert so keyboard focus stays inside it.
-    const behind = document.querySelectorAll('main, footer, .orb')
+    const behind = document.querySelectorAll('main, footer, .orb, .consent-tab')
     behind.forEach((el) => el.setAttribute('inert', ''))
     menu.current?.querySelector('a')?.focus()
     return () => {
