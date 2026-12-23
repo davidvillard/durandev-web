@@ -30,6 +30,7 @@ export function MotionSystem() {
         SplitText.create(el, {
           type: 'lines',
           mask: 'lines',
+          linesClass: 'v-h2-line',
           autoSplit: true,
           onSplit: (self) =>
             gsap.from(self.lines, {

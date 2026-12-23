@@ -22,12 +22,20 @@ export function AboutStack() {
     () => {
       gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
         const cards = gsap.utils.toArray<HTMLElement>('.v-card')
+        const stuckAt = (card: HTMLElement) => parseFloat(getComputedStyle(card).top)
+        // A card stays bright until the next one touches it, and is fully dark once covered.
         cards.slice(0, -1).forEach((card, i) => {
-          gsap.to(card, {
+          gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, {
             scale: 0.92,
             filter: 'brightness(0.45)',
             ease: 'none',
-            scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 30%', scrub: true },
+            scrollTrigger: {
+              trigger: cards[i + 1],
+              start: () => `top ${stuckAt(card) + card.offsetHeight}px`,
+              end: () => `top ${stuckAt(cards[i + 1])}px`,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
           })
         })
       })

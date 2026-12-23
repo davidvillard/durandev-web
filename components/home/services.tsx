@@ -1,15 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { SERVICES, type ServiceDemo } from '@/lib/content'
 import { startFunnel } from '@/lib/funnel'
-import { smoothScroll } from '@/lib/smooth-scroll'
-
-gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 /** Counts 0..max once, one step at a time; used by the shop and maintenance demos. */
 function useCount(max: number, every = 650) {
@@ -126,42 +120,28 @@ const DEMOS: Record<ServiceDemo, () => React.JSX.Element> = { web: WebDemo, tien
 
 /**
  * Service names on the left, a stage with a small working demo of the chosen one on the right.
- * On large screens the section pins and scrolling walks through the four services.
+ * The services take turns on their own until the visitor picks one. The line that fills under the
+ * active name is the timer: CSS pauses it on hover and focus, and drops it for reduced motion.
  */
 export function Services() {
   const root = useRef<HTMLElement>(null)
-  const pin = useRef<ScrollTrigger | null>(null)
+  const tabs = useRef<HTMLDivElement>(null)
+  const inView = useInView(root, { amount: 0.35 })
   const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
 
-  useGSAP(
-    () => {
-      gsap.matchMedia().add('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
-        let current = 0
-        pin.current = ScrollTrigger.create({
-          trigger: root.current,
-          start: 'top top',
-          end: `+=${SERVICES.length * 70}%`,
-          pin: true,
-          onUpdate: (self) => {
-            const i = Math.min(SERVICES.length - 1, Math.floor(self.progress * SERVICES.length))
-            if (i !== current) setActive((current = i))
-          },
-        })
-        return () => {
-          pin.current = null
-        }
-      })
-    },
-    { scope: root },
-  )
+  // On small screens the names are a sideways strip; keep the active one in sight without moving the page.
+  useEffect(() => {
+    const strip = tabs.current
+    const tab = strip?.children[active] as HTMLElement | undefined
+    if (!strip || !tab || strip.scrollWidth <= strip.clientWidth) return
+    const left = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft
+    strip.scrollTo({ left: left - (strip.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
+  }, [active])
 
-  // While pinned, picking a service scrolls to its stretch so scrolling and choosing agree.
   const choose = (i: number) => {
-    const st = pin.current
-    if (!st) return setActive(i)
-    const y = st.start + ((st.end - st.start) * (i + 0.5)) / SERVICES.length
-    if (smoothScroll.lenis) smoothScroll.lenis.scrollTo(y, { duration: 1 })
-    else window.scrollTo({ top: y, behavior: 'smooth' })
+    setAuto(false)
+    setActive(i)
   }
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -182,7 +162,7 @@ export function Services() {
         <div className="v-services-side">
           <h2 className="v-h2">Resuelvo lo que frena tu negocio online.</h2>
           <p className="v-intro">Una web que se vea bien no basta. La hago cargar rápido, explicarse sola y traerte oportunidades.</p>
-          <div className="v-tabs" role="tablist" aria-label="Servicios" aria-orientation="vertical" onKeyDown={onKey}>
+          <div className="v-tabs" ref={tabs} data-running={inView} role="tablist" aria-label="Servicios" aria-orientation="vertical" onKeyDown={onKey}>
             {SERVICES.map((s, i) => (
               <button
                 key={s.id}
@@ -195,6 +175,9 @@ export function Services() {
                 onClick={() => choose(i)}
               >
                 {s.title}
+                {auto && i === active && (
+                  <i className="v-tab-timer" aria-hidden="true" onAnimationEnd={() => setActive((i + 1) % SERVICES.length)} />
+                )}
               </button>
             ))}
           </div>
@@ -204,13 +187,18 @@ export function Services() {
           <div className="v-stage-demo" aria-hidden="true">
             <Demo key={service.id} />
           </div>
-          <div className="v-stage-copy" key={service.id}>
-            <p className="v-stage-tag">{service.tag}</p>
-            <h3>{service.title}</h3>
-            <p>{service.text}</p>
-            <a className="v-btn" href="#contacto" data-track={`servicio:${service.option}`} onClick={() => startFunnel(service.option)}>
-              Lo necesito
-            </a>
+          {/* Every text shares one cell, so the stage keeps the height of the longest and nothing jumps. */}
+          <div className="v-stage-copies">
+            {SERVICES.map((s, i) => (
+              <div key={s.id} className="v-stage-copy" data-active={i === active}>
+                <p className="v-stage-tag">{s.tag}</p>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <a className="v-btn" href="#contacto" data-track={`servicio:${s.option}`} onClick={() => startFunnel(s.option)}>
+                  Lo necesito
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </div>

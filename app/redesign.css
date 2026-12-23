@@ -43,6 +43,11 @@ html.v-locked {
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+/* The mask each title line rises from: taller and wider than the line, so g, p or q are not cut. */
+.v-h2-line-mask {
+  margin: 0 -0.08em -0.2em 0;
+  padding: 0 0.08em 0.2em 0;
+}
 .v-intro {
   max-width: 34rem;
   margin: 0 0 2.5rem;
@@ -214,7 +219,9 @@ html.v-locked {
 }
 .v-menu-links a {
   display: inline-block;
-  font: 700 clamp(2.6rem, 8vw, 6.5rem)/1.04 var(--v-display);
+  padding: 0.08em 0.08em 0.16em 0;
+  /* sized by height too, so the six links always fit under the header */
+  font: 700 clamp(2rem, min(11vw, 8.6svh), 6.5rem)/0.94 var(--v-display);
   letter-spacing: -0.05em;
   transform: translateY(110%);
   transition:
@@ -284,7 +291,8 @@ html.v-locked {
 .v-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.07em;
+  margin: 0 -0.08em -0.03em 0;
+  padding: 0 0.08em 0.18em 0;
 }
 .v-line > span {
   display: inline-block;
@@ -303,7 +311,8 @@ html.v-locked {
 }
 .v-hero-roll {
   display: inline-block;
-  height: 1.15em;
+  height: 1.35em;
+  margin: -0.1em -0.06em -0.1em 0;
   overflow: hidden;
   color: var(--v-paper);
   vertical-align: bottom;
@@ -311,7 +320,9 @@ html.v-locked {
 .v-hero-roll > span {
   display: block;
   width: max-content;
-  height: 1.15em;
+  height: 1.35em;
+  padding-right: 0.06em;
+  line-height: 1.35;
   white-space: nowrap;
 }
 .v-hero-foot {
@@ -336,17 +347,6 @@ html.v-locked {
   color: var(--v-soft);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.55;
-}
-.v-hero-time {
-  margin: 0;
-  /* leaves room for Polbo, who sits in the bottom-right corner */
-  padding-right: clamp(0px, 8vw, 120px);
-  color: var(--v-mist);
-  font-size: 0.875rem;
-}
-.v-hero-time time {
-  color: var(--v-paper);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---- Services: names on the left, a live demo on the stage ---- */
@@ -394,6 +394,27 @@ html.v-locked {
   transform: translateY(-50%) scale(0);
   transition: transform 0.4s var(--v-ease);
 }
+.v-tab-timer {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--v-orange);
+  transform-origin: left;
+  animation: v-tab-timer 6s linear both paused;
+}
+.v-tabs[data-running="true"] .v-tab-timer {
+  animation-play-state: running;
+}
+.v-services-in:has(.v-stage-copy:hover, .v-tabs:hover, :focus-visible) .v-tab-timer {
+  animation-play-state: paused;
+}
+@keyframes v-tab-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
 .v-tabs button:hover {
   color: var(--v-paper);
 }
@@ -421,7 +442,15 @@ html.v-locked {
   border-radius: 18px;
   background: var(--v-graphite);
 }
+.v-stage-copies {
+  display: grid;
+}
 .v-stage-copy {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.v-stage-copy[data-active="true"] {
+  visibility: visible;
   animation: v-fade-up 0.6s var(--v-ease) both;
 }
 .v-stage-tag {
@@ -467,6 +496,11 @@ html.v-locked {
     font: 600 1rem/1 var(--v-text);
     letter-spacing: 0;
     white-space: nowrap;
+    overflow: hidden;
+  }
+  .v-tab-timer {
+    bottom: 0;
+    height: 3px;
   }
   .v-tabs button::before {
     display: none;
@@ -1427,10 +1461,13 @@ div.v-work-row .v-work-go {
 @media (prefers-reduced-motion: reduce) {
   .v-menu,
   .v-menu-links a,
-  .v-stage-copy,
+  .v-stage-copy[data-active="true"],
   .v-faq-a p,
   .v-demo-page b {
     transition: none;
     animation: none;
+  }
+  .v-tab-timer {
+    display: none;
   }
 }

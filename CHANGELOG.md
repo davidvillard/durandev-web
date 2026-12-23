@@ -8,6 +8,16 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.6.0
+
+Los servicios pasan solos, los proyectos que se pueden visitar van primero y ya no se cortan letras.
+
+- Servicios: cambian solos cada 6 segundos, con una línea que marca el tiempo, en vez de al hacer scroll. Se paran al elegir uno y se pausan con el ratón encima o fuera de la vista; con "reducir movimiento" no cambian solos
+- Trabajos: primero los que se pueden abrir (¿Qué coche es?, Andén, Votar Sabiendo y StackHub) y después Orla, Llavero, Tilo y La Huella de Puri. Orla y Tilo pasan a "App en desarrollo"
+- "Sobre mí": cada tarjeta se ve clara y se oscurece solo cuando la siguiente la tapa (antes se ponía negra de golpe)
+- Letras cortadas: títulos, portada, palabra que rota y menú dejan sitio a la g, la p, la q y las tildes; el menú se ajusta a la altura de la pantalla
+- Portada: fuera "Escribo desde Cangas" y la hora
+
 ## 2.5.0
 
 Cangas pasa a ser la zona principal y las cookies se pueden configurar y cambiar en cualquier momento.
