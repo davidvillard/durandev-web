@@ -8,6 +8,10 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.6.2
+
+- "Sobre mí": las tarjetas vuelven al gris de siempre, todas iguales; cada una se oscurece poco a poco solo cuando le cae otra encima
+
 ## 2.6.1
 
 - "Sobre mí": las tarjetas son claras y cada una se vuelve oscura mientras la siguiente la tapa; la última se queda clara. Ahora también se apilan en el móvil

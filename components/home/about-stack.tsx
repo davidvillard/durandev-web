@@ -13,7 +13,7 @@ const ICONS = [Search, MessagesSquare, Layers]
 
 /**
  * What David does, held on the left, and why work with him as cards that stack on top of each
- * other while you scroll. Each card is light until the next one covers it.
+ * other while you scroll. All share one grey; a card darkens as the next one is laid on it.
  */
 export function AboutStack() {
   const root = useRef<HTMLElement>(null)
@@ -23,12 +23,12 @@ export function AboutStack() {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         const cards = gsap.utils.toArray<HTMLElement>('.v-card')
         const stuckAt = (card: HTMLElement) => parseFloat(getComputedStyle(card).top)
-        // A card stays light until the next one touches it, and is fully dark once covered.
+        // A card keeps its grey until the next one touches it, and is darkest once covered.
         cards.slice(0, -1).forEach((card, i) => {
-          gsap.fromTo(card, { scale: 1, backgroundColor: '#f5f5f7', color: '#1c1c1e' }, {
+          gsap.fromTo(card, { scale: 1, backgroundColor: '#1c1c1e', color: '#f5f5f7' }, {
             scale: 0.92,
-            backgroundColor: '#1c1c1e',
-            color: '#86868b',
+            backgroundColor: '#0e0e0f',
+            color: '#6e6e73',
             ease: 'none',
             scrollTrigger: {
               trigger: cards[i + 1],

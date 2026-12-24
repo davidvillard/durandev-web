@@ -1147,10 +1147,11 @@ div.v-work-row .v-work-go {
   justify-content: flex-end;
   min-height: 20rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--v-line);
   border-radius: 28px;
-  background: var(--v-paper);
-  color: var(--v-graphite);
-  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.25);
+  background: var(--v-graphite);
+  color: var(--v-paper);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
   transform-origin: 50% 0;
 }
 .v-card svg {
@@ -1165,7 +1166,7 @@ div.v-work-row .v-work-go {
 .v-card p {
   max-width: 26rem;
   margin: 0;
-  opacity: 0.8;
+  opacity: 0.65;
 }
 @media (max-width: 899px) {
   .v-about-in {
