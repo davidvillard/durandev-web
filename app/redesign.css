@@ -1133,6 +1133,7 @@ div.v-work-row .v-work-go {
 }
 .v-cards {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -1146,9 +1147,10 @@ div.v-work-row .v-work-go {
   justify-content: flex-end;
   min-height: 20rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid var(--v-line);
   border-radius: 28px;
-  background: var(--v-graphite);
+  background: var(--v-paper);
+  color: var(--v-graphite);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.25);
   transform-origin: 50% 0;
 }
 .v-card svg {
@@ -1163,19 +1165,19 @@ div.v-work-row .v-work-go {
 .v-card p {
   max-width: 26rem;
   margin: 0;
-  color: var(--v-soft);
+  opacity: 0.8;
 }
 @media (max-width: 899px) {
   .v-about-in {
     grid-template-columns: 1fr;
   }
-  .v-about-side,
-  .v-card {
+  .v-about-side {
     position: relative;
     top: auto;
   }
   .v-card {
-    min-height: 0;
+    top: calc(5.5rem + var(--i) * 1rem);
+    min-height: 15rem;
   }
 }
 

@@ -104,7 +104,7 @@ export type BeamWordmarkFooterProps = {
   wordFoot?: string
   fontSans?: string
   wordWeight?: number
-  /** `false` holds the beam still (the pointer glow still follows). */
+  /** `false` holds the beam still (the pointer glow still follows). Moving it repaints the whole footer every frame. */
   animate?: boolean
   className?: string
 }
@@ -220,9 +220,9 @@ const CSS =
   ".bwf-sky{position:absolute;inset:0;z-index:0;pointer-events:none}" +
   ".bwf-wash{position:absolute;inset:0;background:radial-gradient(120% 90% at 8% 0%,rgba(var(--bwf-acc),.2),transparent 55%),radial-gradient(90% 70% at 92% 8%,rgba(var(--bwf-acc),.14),transparent 60%),linear-gradient(180deg,rgba(var(--bwf-acc),.06),transparent 70%)}" +
   ".bwf-bands{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(var(--bwf-acc),.05) 0 1.6cqw,transparent 1.6cqw 4.2cqw);-webkit-mask-image:linear-gradient(100deg,#000 0%,transparent 55%);mask-image:linear-gradient(100deg,#000 0%,transparent 55%);opacity:.9}" +
-  ".bwf-beam{position:absolute;inset:0;filter:blur(calc(1px + 1.6cqw));background:linear-gradient(var(--bwf-ang),transparent calc(var(--bwf-b) - 11%),rgba(var(--bwf-acc),.10) calc(var(--bwf-b) - 5%),rgba(var(--bwf-acc),.34) var(--bwf-b),rgba(var(--bwf-acc),.08) calc(var(--bwf-b) + 4%),transparent calc(var(--bwf-b) + 9%)),linear-gradient(var(--bwf-ang),transparent calc(var(--bwf-b) - 34%),rgba(var(--bwf-acc),.10) calc(var(--bwf-b) - 27%),transparent calc(var(--bwf-b) - 20%))}" +
-  ".bwf-glow{position:absolute;inset:0;opacity:var(--bwf-g);background:radial-gradient(circle 26cqw at var(--bwf-px) var(--bwf-py),rgba(var(--bwf-acc),.16),transparent 70%)}" +
-  ".bwf-grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")}" +
+  ".bwf-beam{position:absolute;inset:0;will-change:transform;filter:blur(calc(1px + 1.6cqw));background:linear-gradient(var(--bwf-ang),transparent calc(var(--bwf-b) - 11%),rgba(var(--bwf-acc),.10) calc(var(--bwf-b) - 5%),rgba(var(--bwf-acc),.34) var(--bwf-b),rgba(var(--bwf-acc),.08) calc(var(--bwf-b) + 4%),transparent calc(var(--bwf-b) + 9%)),linear-gradient(var(--bwf-ang),transparent calc(var(--bwf-b) - 34%),rgba(var(--bwf-acc),.10) calc(var(--bwf-b) - 27%),transparent calc(var(--bwf-b) - 20%))}" +
+  ".bwf-glow{position:absolute;left:-26cqw;top:-26cqw;width:52cqw;height:52cqw;opacity:var(--bwf-g);transition:opacity .4s;transform:translate3d(var(--bwf-px),var(--bwf-py),0);will-change:transform;background:radial-gradient(circle closest-side,rgba(var(--bwf-acc),.16),transparent 70%)}" +
+  ".bwf-grain{position:absolute;inset:0;opacity:.05;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")}" +
   // Layout.
   ".bwf-inner{position:relative;z-index:2;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:clamp(48px,8.5cqw,104px) clamp(20px,6cqw,88px) 0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,.86fr) minmax(0,.86fr);column-gap:clamp(24px,4cqw,48px);row-gap:44px}" +
   ".bwf-label{font-size:12px;line-height:1;letter-spacing:.01em;color:rgb(var(--bwf-acc));padding-bottom:13px;position:relative;display:block}" +
@@ -425,7 +425,13 @@ export default function BeamWordmarkFooter({
       const p = ptr.current
       set(58, p.x, p.y, p.inside ? 1 : 0)
       if (!still) return
-      const onMove = () => set(58, ptr.current.x, ptr.current.y, ptr.current.inside ? 1 : 0)
+      // Only the glow's variables change, so the blurred beam is painted once and reused.
+      const onMove = (e: PointerEvent) => {
+        const r = root.getBoundingClientRect()
+        root.style.setProperty("--bwf-px", (e.clientX - r.left).toFixed(1) + "px")
+        root.style.setProperty("--bwf-py", (e.clientY - r.top).toFixed(1) + "px")
+        root.style.setProperty("--bwf-g", e.type === "pointerleave" ? "0" : "1")
+      }
       root.addEventListener("pointermove", onMove)
       root.addEventListener("pointerleave", onMove)
       return () => {

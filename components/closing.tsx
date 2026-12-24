@@ -46,6 +46,7 @@ export function SiteFooter() {
       ink="#f5f5f7"
       muted="#5f5f5f"
       accent="#ff7a1a"
+      animate={false}
       wordTop="#656565"
       wordFoot="#101010"
       fontSans="var(--font-inter), Arial, sans-serif"
