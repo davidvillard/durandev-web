@@ -8,6 +8,10 @@ Versionado `MAJOR.MINOR.PATCH`:
 
 Cada versión se publica con una etiqueta de git `vX.Y.Z`. Las versiones en desarrollo de un rediseño llevan sufijo (`2.0.0-alpha.1`) y viven en su rama hasta publicarse.
 
+## 2.6.4
+
+- "Sobre mí": las tarjetas se oscurecían antes de que nada las tapase, porque las posiciones se calculaban solo al cargar. Ahora el tono depende de cuánto está tapada cada una en ese momento
+
 ## 2.6.3
 
 - Pie: las letras de "durandev." ya no se cortan por la derecha (se notaba en la "v")

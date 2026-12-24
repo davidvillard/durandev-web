@@ -3,11 +3,10 @@
 import { useRef } from 'react'
 import { Layers, MessagesSquare, Search } from 'lucide-react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { FACTS } from '@/lib/content'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP)
 
 const ICONS = [Search, MessagesSquare, Layers]
 
@@ -22,23 +21,29 @@ export function AboutStack() {
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         const cards = gsap.utils.toArray<HTMLElement>('.v-card')
-        const stuckAt = (card: HTMLElement) => parseFloat(getComputedStyle(card).top)
-        // A card keeps its grey until the next one touches it, and is darkest once covered.
-        cards.slice(0, -1).forEach((card, i) => {
-          gsap.fromTo(card, { scale: 1, backgroundColor: '#1c1c1e', color: '#f5f5f7' }, {
-            scale: 0.92,
-            backgroundColor: '#0e0e0f',
-            color: '#6e6e73',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: cards[i + 1],
-              start: () => `top ${stuckAt(card) + card.offsetHeight}px`,
-              end: () => `top ${stuckAt(cards[i + 1])}px`,
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
+        // How dark a card is follows how much of it the next one covers right now. It is read on
+        // every scroll, not precomputed, so sections above changing height can't throw it off.
+        const covers = cards.slice(0, -1).map((card) =>
+          gsap.fromTo(
+            card,
+            { scale: 1, backgroundColor: '#1c1c1e', color: '#f5f5f7' },
+            { scale: 0.92, backgroundColor: '#0e0e0f', color: '#6e6e73', ease: 'none', paused: true },
+          ),
+        )
+        const update = () => {
+          const tops = cards.map((card) => card.getBoundingClientRect().top)
+          covers.forEach((cover, i) => {
+            const height = cards[i].offsetHeight
+            cover.progress(gsap.utils.clamp(0, 1, (tops[i] + height - tops[i + 1]) / (height * 0.9)))
           })
-        })
+        }
+        update()
+        window.addEventListener('scroll', update, { passive: true })
+        window.addEventListener('resize', update)
+        return () => {
+          window.removeEventListener('scroll', update)
+          window.removeEventListener('resize', update)
+        }
       })
     },
     { scope: root },
