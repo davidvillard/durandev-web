@@ -28,11 +28,12 @@ export function WorkIndex() {
           x(e.clientX)
           y(e.clientY)
         }
+        // `overwrite` stops a half-done entrance from finishing after the exit and leaving the box on screen.
         const enter = (i: number) => {
-          shots.forEach((s, j) => gsap.to(s, { autoAlpha: j === i ? 1 : 0, duration: 0.35 }))
-          gsap.to(box, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power3.out' })
+          shots.forEach((s, j) => gsap.to(s, { autoAlpha: j === i ? 1 : 0, duration: 0.35, overwrite: 'auto' }))
+          gsap.to(box, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' })
         }
-        const leave = () => gsap.to(box, { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: 'power3.in' })
+        const leave = () => gsap.to(box, { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: 'power3.in', overwrite: 'auto' })
 
         const rows = gsap.utils.toArray<HTMLElement>('.v-work-row')
         const offs = rows.map((row, i) => {
